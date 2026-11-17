@@ -696,6 +696,75 @@
   }
   #cal-mini .cm-grid{align-content:start;}
   @media (max-width:600px){ .cm-celda{min-height:44px; padding:4px 2px;} .cm-monto{display:none;} .cm-grid{gap:4px;} }
+
+  /* Cómo se pagó */
+  .chips-metodo{display:grid; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:8px;}
+  @media (max-width:420px){ .chips-metodo{grid-template-columns:repeat(2,1fr);} }
+  .chip-metodo{display:flex; align-items:center; justify-content:center; gap:6px; padding:12px 6px; border-radius:var(--radius-sm); border:2px solid var(--line); background:var(--paper); color:var(--ink); font-family:var(--font-sans); font-weight:800; font-size:14px; cursor:pointer;}
+  .chip-metodo span{font-size:18px; line-height:1;}
+  .chip-metodo.activo{border-color:var(--accent); background:var(--accent-soft); color:var(--accent);}
+  .ref-metodo{margin-top:10px;}
+  .ref-metodo input{font-size:16px; font-weight:700; letter-spacing:.5px;}
+  select.destello{animation:destello 1.2s ease;}
+  @keyframes destello{0%{box-shadow:0 0 0 0 var(--accent);} 40%{box-shadow:0 0 0 4px var(--accent-soft);} 100%{box-shadow:none;}}
+
+  /* Nómina en grupos */
+  .barra-nomina{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .grupo-nomina-cab{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; margin-bottom:12px;}
+  .grupo-nomina-tot{display:flex; gap:8px; flex-wrap:wrap;}
+  .grupo-nomina-tot > div{background:var(--paper); border-radius:var(--radius-sm); padding:8px 12px; min-width:110px;}
+  .grupo-nomina-tot span{display:block; font-size:11px; font-weight:800; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.3px;}
+  .grupo-nomina-tot b{font-size:15px;}
+  .grupo-inactivos{border:2px dashed var(--line);}
+  .opciones-planilla{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .campo-inline .opcion-planilla{display:flex !important; flex-direction:row; margin:0; font-size:inherit; font-weight:inherit; color:var(--ink); text-transform:none; letter-spacing:0;}
+  .opcion-planilla{display:flex; gap:10px; align-items:flex-start; border:2px solid var(--line); border-radius:var(--radius-sm); padding:10px 12px; cursor:pointer; background:var(--paper);}
+  .opcion-planilla:has(input:checked){border-color:var(--accent); background:var(--accent-soft);}
+  .opcion-planilla input{margin-top:3px; accent-color:var(--accent); width:18px !important; height:18px; min-height:0 !important; padding:0 !important; flex:none; box-shadow:none !important;}
+  .opcion-planilla span{display:block; min-width:0;}
+  .opcion-planilla b{display:block; font-size:13.5px;} .opcion-planilla small{color:var(--ink-soft); font-size:12px;}
+  @media (max-width:600px){ .grupo-nomina-tot > div{flex:1 1 30%; min-width:0; padding:8px;} .opciones-planilla{grid-template-columns:1fr;} }
+
+  /* Gastos recurrentes más claros */
+  .barra-gastos-rec{margin-bottom:14px;}
+  .pago-fijo{grid-template-columns:auto 1fr auto !important;}
+  .pago-fijo-ico{width:46px; height:46px; border-radius:14px; background:var(--paper); display:flex; align-items:center; justify-content:center; font-size:24px; align-self:start;}
+  .pago-fijo.atrasado .pago-fijo-ico{background:color-mix(in srgb, var(--danger) 16%, transparent);}
+  .pago-fijo.atrasado .pago-fijo-cuando{color:var(--danger); font-weight:800;}
+  .pago-fijo.semana .pago-fijo-cuando{font-weight:800; color:var(--ink);}
+  .pago-fijo.atrasado .pago-fijo-sub:first-of-type{color:inherit; font-weight:inherit;}
+  .pago-fijo.atrasado .pago-fijo-cuando{color:var(--danger) !important; font-weight:800 !important;}
+  .pago-fijo-acciones{grid-column:2/-1 !important;}
+  .filtro-tipos{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .filtro-tipos button{border:2px solid var(--line); background:var(--paper-raised); color:var(--ink); border-radius:var(--radius-pill); padding:7px 14px; font-size:13px; font-weight:800; cursor:pointer; font-family:var(--font-sans);}
+  .filtro-tipos button.activo{border-color:var(--accent); background:var(--accent-soft); color:var(--accent);}
+  .tipos-gasto-rec{display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px; margin-bottom:6px;}
+  .tipo-gasto{display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 6px; border:2px solid var(--line); border-radius:var(--radius-sm); background:var(--paper); color:var(--ink); font-family:var(--font-sans); font-weight:800; font-size:12.5px; cursor:pointer; text-align:center;}
+  .tipo-gasto span{font-size:24px; line-height:1;}
+  .tipo-gasto.activo{border-color:var(--accent); background:var(--accent-soft); color:var(--accent);}
+  .resumen-fijos{grid-template-columns:repeat(4,minmax(0,1fr)) !important;}
+  @media (max-width:900px){ .resumen-fijos{grid-template-columns:repeat(2,minmax(0,1fr)) !important;} }
+  @media (max-width:600px){
+    .pago-fijo{grid-template-columns:auto 1fr !important;}
+    .pago-fijo-monto{grid-column:2; text-align:left;}
+    .pago-fijo-ico{width:40px; height:40px; font-size:21px;}
+    .tipos-gasto-rec{grid-template-columns:repeat(3,1fr);}
+  }
+
+  /* Nómina en teléfono: cada empleado como tarjeta */
+  @media (max-width:600px){
+    .grupo-nomina table.tabla, .grupo-inactivos table.tabla, .grupo-nomina table.tabla tbody, .grupo-inactivos table.tabla tbody{display:block; width:100%;}
+    .grupo-nomina table.tabla thead, .grupo-inactivos table.tabla thead{display:none;}
+    .grupo-nomina table.tabla tr, .grupo-inactivos table.tabla tr{display:grid; grid-template-columns:1fr auto; gap:6px 12px; padding:12px 0; border-bottom:1px solid var(--line);}
+    .grupo-nomina table.tabla td, .grupo-inactivos table.tabla td{display:block; padding:0 !important; border:none !important; min-width:0 !important; white-space:normal !important;}
+    .grupo-nomina table.tabla td, .grupo-inactivos table.tabla td, .grupo-nomina table.tabla tr, .grupo-inactivos table.tabla tr{background:transparent !important;}
+    .grupo-nomina table.tabla td:nth-child(2), .grupo-inactivos table.tabla td:nth-child(2){text-align:right; font-weight:800;}
+    .grupo-nomina table.tabla td:nth-child(3), .grupo-inactivos table.tabla td:nth-child(3){grid-column:1/-1;}
+    .grupo-nomina table.tabla td:last-child, .grupo-inactivos table.tabla td:last-child{grid-column:1/-1; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+    .grupo-nomina table.tabla td:last-child > .btn, .grupo-inactivos table.tabla td:last-child > .btn{flex:1 1 auto; width:auto !important; margin:0 !important; padding:10px 14px;}
+    .grupo-nomina table.tabla td:last-child .mas-acciones{width:auto !important; flex:0 0 auto; margin:0 !important;}
+    .grupo-nomina table.tabla td:last-child .mas-btn{width:auto !important; padding:10px 16px;}
+  }
 </style>
 </head>
 <body>
@@ -1723,7 +1792,7 @@ async function vistaAnotar(){
     return;
   }
   main.innerHTML = encabezado('Anotar', 'Escribe lo que entró o salió, en un solo paso') + `<div class="panel"><div class="vacio">Cargando…</div></div>`;
-  const { data: cuentas } = await sb.from('cuentas').select('id, nombre').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).order('nombre');
+  const { data: cuentas } = await sb.from('cuentas').select('id, nombre, tipo').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).order('nombre');
   const { data: metodos } = await sb.from('metodos_pago').select('id, nombre').eq('empresa_id', ESTADO.empresaActual).order('nombre');
   let recordada = ''; try{ recordada = localStorage.getItem('anotar_cuenta_'+ESTADO.empresaActual) || ''; }catch(e){}
   const cuentaDefecto = (cuentas || []).find(c => c.id === recordada) || (cuentas || []).find(c => /general/i.test(c.nombre)) || (cuentas || [])[0];
@@ -1734,6 +1803,102 @@ async function vistaAnotar(){
   ANOTAR.cuentaId = cuentaDefecto ? cuentaDefecto.id : '';
   ANOTAR.rubroId = null; ANOTAR.monto = '';
   pintarAnotar();
+}
+
+/* =====================================================================
+   CÓMO SE PAGÓ (efectivo, cheque, transferencia…) — mismo bloque en
+   Anotar, Pagar gasto recurrente y Pagar a empleados.
+   Con cheque o transferencia pide el número y elige el banco solo.
+   ===================================================================== */
+function metodoPideNumero(nombre){ return /cheque|transfer|dep[oó]sito/i.test(nombre || ''); }
+function icoMetodo(nombre){
+  const n = (nombre || '').toLowerCase();
+  if(/efectivo/.test(n)) return '💵';
+  if(/cheque/.test(n)) return '✍️';
+  if(/tarjeta/.test(n)) return '💳';
+  if(/transfer|dep[oó]sito/.test(n)) return '🏦';
+  return '💱';
+}
+/* Cheque, transferencia o tarjeta salen del banco; efectivo sale de una caja */
+function cuentaParaMetodo(nombre, cuentas, actualId){
+  const lista = cuentas || [];
+  const actual = lista.find(c => c.id === actualId);
+  if(/cheque|transfer|dep[oó]sito|tarjeta/i.test(nombre || '')){
+    if(actual && actual.tipo === 'banco') return actualId;
+    const banco = lista.find(c => c.tipo === 'banco');
+    return banco ? banco.id : actualId;
+  }
+  if(/efectivo/i.test(nombre || '')){
+    if(actual && actual.tipo === 'efectivo') return actualId;
+    const caja = lista.find(c => c.tipo === 'efectivo' && /general/i.test(c.nombre)) || lista.find(c => c.tipo === 'efectivo');
+    return caja ? caja.id : actualId;
+  }
+  return actualId;
+}
+function ordenarMetodos(metodos){
+  const peso = n => /efectivo/i.test(n) ? 0 : /transfer|dep[oó]sito/i.test(n) ? 1 : /cheque/i.test(n) ? 2 : /tarjeta/i.test(n) ? 3 : 4;
+  return (metodos || []).slice().sort((a, b) => peso(a.nombre) - peso(b.nombre) || a.nombre.localeCompare(b.nombre));
+}
+function htmlMetodoPago(pre, metodos, { titulo = '¿Cómo se pagó?', refInicial = '' } = {}){
+  if(!(metodos || []).length) return '';
+  return `<div class="campo-inline metodo-pago" id="${pre}-mp" style="grid-column:1/-1;">
+    <label>${titulo}</label>
+    <div class="chips-metodo">${ordenarMetodos(metodos).map(m => `<button type="button" class="chip-metodo" data-mp="${m.id}"><span>${icoMetodo(m.nombre)}</span>${escHtml(m.nombre)}</button>`).join('')}</div>
+    <div class="campo-inline oculto ref-metodo" id="${pre}-ref-wrap"><label id="${pre}-ref-label"></label>
+      <input id="${pre}-ref" autocomplete="off" value="${escHtml(refInicial)}"></div>
+  </div>`;
+}
+/* Activa el bloque. selectCuenta: el <select> de caja/banco que se cambia solo. */
+function activarMetodoPago(pre, metodos, { cuentas = [], selectCuenta = null, inicial = '', alCambiar = null, alEscribirRef = null } = {}){
+  const caja = document.getElementById(pre + '-mp');
+  const estado = { metodoId: inicial || '' };
+  const vacio = { metodoId: null, ref: '', nombre: '', texto: '' };
+  if(!caja) return { leer: () => vacio };
+  const wrap = document.getElementById(pre + '-ref-wrap'), inp = document.getElementById(pre + '-ref'), lbl = document.getElementById(pre + '-ref-label');
+  const pintar = (cambiarCuenta) => {
+    const m = metodos.find(x => x.id === estado.metodoId);
+    const nombre = m ? m.nombre : '';
+    caja.querySelectorAll('[data-mp]').forEach(b => b.classList.toggle('activo', b.dataset.mp === estado.metodoId));
+    const pide = metodoPideNumero(nombre), esCheque = /cheque/i.test(nombre);
+    wrap.classList.toggle('oculto', !pide);
+    lbl.textContent = esCheque ? '¿Con qué cheque? (número)' : '¿Con qué transferencia? (número de boleta o confirmación)';
+    inp.placeholder = esCheque ? 'Ej. 004512' : 'Ej. 88213456';
+    if(cambiarCuenta && selectCuenta && nombre){
+      const nueva = cuentaParaMetodo(nombre, cuentas, selectCuenta.value);
+      if(nueva && nueva !== selectCuenta.value){
+        selectCuenta.value = nueva;
+        selectCuenta.classList.remove('destello'); void selectCuenta.offsetWidth; selectCuenta.classList.add('destello');
+      }
+    }
+  };
+  caja.querySelectorAll('[data-mp]').forEach(b => b.addEventListener('click', ()=>{
+    estado.metodoId = estado.metodoId === b.dataset.mp ? '' : b.dataset.mp;
+    pintar(true);
+    if(alCambiar) alCambiar(estado.metodoId, selectCuenta ? selectCuenta.value : null);
+    if(!wrap.classList.contains('oculto')) inp.focus();
+  }));
+  inp.addEventListener('input', ()=>{ if(alEscribirRef) alEscribirRef(inp.value); });
+  pintar(false);
+  return {
+    leer(){
+      const m = metodos.find(x => x.id === estado.metodoId);
+      const ref = wrap.classList.contains('oculto') ? '' : inp.value.trim();
+      return { metodoId: estado.metodoId || null, ref, nombre: m ? m.nombre : '', texto: (m && ref) ? `${m.nombre} No. ${ref}` : (m ? m.nombre : '') };
+    }
+  };
+}
+/* Guarda aunque la migración 038 todavía no se haya corrido: si la base
+   no conoce una columna nueva, la quita y vuelve a intentar. */
+const COLUMNAS_038 = ['en_planilla', 'tipo', 'gasto_recurrente_id', 'metodo_pago_id', 'referencia'];
+function esErrorColumna(error){ return !!error && (error.code === 'PGRST204' || error.code === '42703' || /column/i.test(error.message || '')); }
+async function guardarTolerante(accion, payload, reintentarSin = COLUMNAS_038){
+  let res = await accion(payload);
+  if(esErrorColumna(res.error)){
+    const limpio = { ...payload };
+    reintentarSin.forEach(c => { delete limpio[c]; });
+    res = await accion(limpio);
+  }
+  return res;
 }
 
 async function pintarAnotar(){
@@ -1767,8 +1932,9 @@ async function pintarAnotar(){
       </div>
       ${rubros.length ? '' : '<div class="vacio">No hay rubros para esto. Pide a un administrador crearlos en Configuración.</div>'}
 
-      <div class="anotar-paso">3. ¿Dónde ${esIng ? 'quedó el dinero' : 'salió el dinero'}?</div>
+      <div class="anotar-paso">3. ¿Cómo ${esIng ? 'te pagaron' : 'se pagó'} y ${esIng ? 'dónde quedó' : 'de dónde salió'}?</div>
       <div class="grid-form" style="grid-template-columns:1fr 1fr;">
+        ${htmlMetodoPago('anotar', ANOTAR.metodos, { titulo: esIng ? '¿Cómo te pagaron?' : '¿Cómo se pagó?', refInicial: ANOTAR.ref || '' })}
         <div class="campo-inline"><label>Caja o banco</label>
           <select id="anotar-cuenta">
             <option value="">Sin caja (solo apuntar)</option>
@@ -1779,12 +1945,6 @@ async function pintarAnotar(){
           <input id="anotar-fecha" type="date" value="${escHtml(ANOTAR.fecha || hoyLocal())}">
           <div class="chips-fecha"><button type="button" class="btn btn-ghost btn-sm" data-dia="0">Hoy</button> <button type="button" class="btn btn-ghost btn-sm" data-dia="-1">Ayer</button></div>
         </div>
-        ${ANOTAR.metodos.length ? `<div class="campo-inline" style="grid-column:1/-1;"><label>¿Cómo se pagó? (si quieres)</label>
-          <div class="rubro-grid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));">
-            ${ANOTAR.metodos.map(m => `<button type="button" class="rubro-card ${ANOTAR.metodoId===m.id?'activo':''}" data-metodo="${m.id}">${escHtml(m.nombre)}</button>`).join('')}
-          </div></div>
-        <div class="campo-inline oculto" id="anotar-ref-wrap" style="grid-column:1/-1;"><label id="anotar-ref-label"></label>
-          <input id="anotar-ref" autocomplete="off" value="${escHtml(ANOTAR.ref || '')}"></div>` : ''}
         <div class="campo-inline" style="grid-column:1/-1;"><label>Nota (si quieres)</label><input id="anotar-nota" placeholder="Ej. compra de tortillas"></div>
       </div>
 
@@ -1820,35 +1980,19 @@ async function pintarAnotar(){
   main.querySelectorAll('[data-dia]').forEach(b => b.addEventListener('click', ()=>{
     const f = sumarDiasLocal(Number(b.dataset.dia)); ANOTAR.fecha = f; document.getElementById('anotar-fecha').value = f;
   }));
-  main.querySelectorAll('[data-metodo]').forEach(b => b.addEventListener('click', ()=>{
-    ANOTAR.metodoId = ANOTAR.metodoId === b.dataset.metodo ? '' : b.dataset.metodo;
-    main.querySelectorAll('[data-metodo]').forEach(x => x.classList.toggle('activo', x.dataset.metodo === ANOTAR.metodoId));
-    mostrarReferenciaAnotar();
-  }));
-  mostrarReferenciaAnotar();
-  const inpRef = document.getElementById('anotar-ref');
-  if(inpRef) inpRef.addEventListener('input', ()=>{ ANOTAR.ref = inpRef.value; });
+  ANOTAR.mp = activarMetodoPago('anotar', ANOTAR.metodos, {
+    cuentas: ANOTAR.cuentas, selectCuenta: document.getElementById('anotar-cuenta'), inicial: ANOTAR.metodoId,
+    alCambiar: (id, cuentaId) => { ANOTAR.metodoId = id; if(cuentaId !== null) ANOTAR.cuentaId = cuentaId; },
+    alEscribirRef: v => { ANOTAR.ref = v; },
+  });
   document.getElementById('anotar-guardar').addEventListener('click', guardarAnotacion);
-}
-
-/* Cheque o transferencia: se pide con cuál (número) para poder encontrarlo después */
-function mostrarReferenciaAnotar(){
-  const wrap = document.getElementById('anotar-ref-wrap'); if(!wrap) return;
-  const m = (ANOTAR.metodos || []).find(x => x.id === ANOTAR.metodoId);
-  const nombre = m ? m.nombre : '';
-  const esCheque = /cheque/i.test(nombre), esTransf = /transfer|dep[oó]sito/i.test(nombre);
-  wrap.classList.toggle('oculto', !(esCheque || esTransf));
-  document.getElementById('anotar-ref-label').textContent = esCheque ? '¿Con qué cheque? (número)' : '¿Con qué transferencia? (número de boleta o confirmación)';
-  document.getElementById('anotar-ref').placeholder = esCheque ? 'Ej. 004512' : 'Ej. 88213456';
 }
 
 function descripcionAnotar(){
   const nota = document.getElementById('anotar-nota').value.trim();
-  const m = (ANOTAR.metodos || []).find(x => x.id === ANOTAR.metodoId);
-  const refEl = document.getElementById('anotar-ref');
-  const ref = refEl && !document.getElementById('anotar-ref-wrap').classList.contains('oculto') ? refEl.value.trim() : '';
+  const mp = ANOTAR.mp ? ANOTAR.mp.leer() : { ref:'', texto:'' };
   const partes = [];
-  if(ref && m) partes.push(`${m.nombre} No. ${ref}`);
+  if(mp.ref) partes.push(mp.texto);
   if(nota) partes.push(nota);
   return partes.join(' · ') || null;
 }
@@ -2056,12 +2200,12 @@ async function pintarCalendarioMini(){
   const [cxp, cxc, fijos] = await Promise.all([
     verCxp ? sb.from('cuentas_por_pagar').select('saldo_pendiente, fecha_vencimiento, proveedores(nombre)').eq('empresa_id', emp).neq('estatus','pagado').lte('fecha_vencimiento', hasta) : vacio,
     verCxc ? sb.from('cuentas_por_cobrar').select('saldo_pendiente, fecha_vencimiento, clientes_credito(nombre)').eq('empresa_id', emp).neq('estatus','cobrado').lte('fecha_vencimiento', hasta) : vacio,
-    verFijos ? sb.from('gastos_recurrentes').select('nombre, monto_estimado, proximo_vencimiento').eq('empresa_id', emp).eq('activo', true).lte('proximo_vencimiento', hasta) : vacio,
+    verFijos ? sb.from('gastos_recurrentes').select('*').eq('empresa_id', emp).eq('activo', true).lte('proximo_vencimiento', hasta) : vacio,
   ]);
   const ev = {}; // fecha -> [{tipo, txt, monto, ir}]
   const add = (f, o) => { if(!f) return; const k = f < hoy ? 'atrasado' : f; (ev[k] = ev[k] || []).push({ ...o, fecha:f }); };
   (cxp.data||[]).forEach(r => add(r.fecha_vencimiento, { tipo:'pagar', txt:(r.proveedores ? r.proveedores.nombre : 'Factura'), monto:r.saldo_pendiente, ir:'cuentas_por_pagar' }));
-  (fijos.data||[]).forEach(g => add(g.proximo_vencimiento, { tipo:'fijo', txt:g.nombre, monto:g.monto_estimado, ir:'gastos_recurrentes' }));
+  (fijos.data||[]).forEach(g => add(g.proximo_vencimiento, { tipo:'fijo', txt:`${tipoGastoRec(g).ico} ${g.nombre}`, monto:g.monto_estimado, ir:'gastos_recurrentes' }));
   (cxc.data||[]).forEach(r => add(r.fecha_vencimiento, { tipo:'cobrar', txt:(r.clientes_credito ? r.clientes_credito.nombre : 'Cliente'), monto:r.saldo_pendiente, ir:'cuentas_por_cobrar' }));
   const atrasados = ev.atrasado || [];
   const suma = l => l.filter(x => x.tipo !== 'cobrar').reduce((a,x)=>a+Number(x.monto),0);
@@ -2117,7 +2261,7 @@ async function vistaInicioSencillo(){
     verCuentas ? sb.from('cuentas').select('saldo_actual').eq('empresa_id', emp).eq('activo', true) : vacio,
     verCxp ? sb.from('cuentas_por_pagar').select('id, saldo_pendiente, fecha_vencimiento, estatus, proveedores(nombre)').eq('empresa_id', emp).neq('estatus','pagado').order('fecha_vencimiento') : vacio,
     verRecibos ? sb.from('recibos').select('tipo, monto, descripcion, categorias_gasto(nombre)').eq('empresa_id', emp).eq('fecha', hoy).order('creado_en', {ascending:false}) : vacio,
-    verGastosRec ? sb.from('gastos_recurrentes').select('id, nombre, monto_estimado, proximo_vencimiento').eq('empresa_id', emp).eq('activo', true).lte('proximo_vencimiento', en7).order('proximo_vencimiento') : vacio,
+    verGastosRec ? sb.from('gastos_recurrentes').select('*').eq('empresa_id', emp).eq('activo', true).lte('proximo_vencimiento', en7).order('proximo_vencimiento') : vacio,
     verRecibos ? sb.from('cierres_caja').select('caja, turno').eq('empresa_id', emp).eq('fecha', hoy) : vacio,
   ]);
 
@@ -2167,7 +2311,7 @@ async function vistaInicioSencillo(){
     ${(verCxp || verGastosRec) ? `<div class="panel"><h3>Lo que toca pagar (esta semana y lo atrasado)</h3>
       ${(facturas.length || (fijos.data||[]).length) ? `
         ${facturas.map(f => filaPago(f.proveedores ? f.proveedores.nombre : 'Factura', etiquetaDias(f.fecha_vencimiento), f.saldo_pendiente, 'cuentas_por_pagar', f.fecha_vencimiento < hoy)).join('')}
-        ${(fijos.data||[]).map(g => filaPago(g.nombre + ' (gasto recurrente)', etiquetaDias(g.proximo_vencimiento), g.monto_estimado, 'gastos_recurrentes', g.proximo_vencimiento < hoy)).join('')}
+        ${(fijos.data||[]).map(g => filaPago(`${tipoGastoRec(g).ico} ${g.nombre}`, etiquetaDias(g.proximo_vencimiento), g.monto_estimado, 'gastos_recurrentes', g.proximo_vencimiento < hoy)).join('')}
       ` : '<div class="vacio">No hay nada por pagar esta semana. 🎉</div>'}
     </div>` : ''}
 
@@ -4707,28 +4851,46 @@ function siguienteFecha(fechaISO, frecuencia){
 
 let mostrarGastosRecInactivos = false;
 
-const PLANTILLAS_FIJOS = [
-  { ico:'🏠', nombre:'Alquiler', frec:'mensual', rubro:/alquiler|renta/i },
-  { ico:'💡', nombre:'Luz', frec:'mensual', rubro:/servicio|luz/i },
-  { ico:'🚰', nombre:'Agua', frec:'mensual', rubro:/servicio|agua/i },
-  { ico:'🌐', nombre:'Internet', frec:'mensual', rubro:/servicio|internet/i },
-  { ico:'🔥', nombre:'Gas', frec:'mensual', rubro:/gas|insumo|servicio/i },
-  { ico:'👥', nombre:'Planilla', frec:'quincenal', rubro:/planilla|sueldo/i },
-  { ico:'🧾', nombre:'Impuestos', frec:'mensual', rubro:/impuesto/i },
-  { ico:'🔧', nombre:'Mantenimiento', frec:'mensual', rubro:/mantenim/i },
+/* Tipos fijos de gasto recurrente. "rubro" es el rubro propio de cada tipo
+   (lo crea la migración 038); "re" sirve para reconocer gastos viejos por su nombre. */
+const TIPOS_GASTO_REC = [
+  { id:'luz',           ico:'💡', nombre:'Luz',               rubro:'Luz',                  frec:'mensual', re:/luz|energ|eegsa|energuate/i },
+  { id:'agua',          ico:'🚰', nombre:'Agua',              rubro:'Agua',                 frec:'mensual', re:/agua|empagua/i },
+  { id:'gas',           ico:'🔥', nombre:'Gas',               rubro:'Gas',                  frec:'mensual', re:/\bgas\b|propano|cilindro/i },
+  { id:'internet',      ico:'🌐', nombre:'Internet y cable',  rubro:'Internet y cable',     frec:'mensual', re:/internet|cable|wifi|tigo|claro/i },
+  { id:'telefono',      ico:'📱', nombre:'Teléfono',          rubro:'Teléfono',             frec:'mensual', re:/tel[eé]fono|celular|l[ií]nea/i },
+  { id:'alquiler',      ico:'🏠', nombre:'Alquiler',          rubro:'Alquiler',             frec:'mensual', re:/alquiler|renta|arrendamiento/i },
+  { id:'basura',        ico:'🗑️', nombre:'Basura',            rubro:'Extracción de basura', frec:'mensual', re:/basura|desecho|extracci/i },
+  { id:'seguridad',     ico:'🛡️', nombre:'Seguridad',         rubro:'Seguridad',            frec:'mensual', re:/seguridad|vigilan|alarma|guardi/i },
+  { id:'fumigacion',    ico:'🪳', nombre:'Fumigación',        rubro:'Fumigación',           frec:'mensual', re:/fumiga|plaga/i },
+  { id:'impuestos',     ico:'🧾', nombre:'Impuestos',         rubro:'Impuestos',            frec:'mensual', re:/impuesto|\biva\b|\bisr\b|\bsat\b|municipal|iusi/i },
+  { id:'mantenimiento', ico:'🔧', nombre:'Mantenimiento',     rubro:'Mantenimiento',        frec:'mensual', re:/mantenim|reparaci/i },
+  { id:'prestamo',      ico:'🏦', nombre:'Préstamo',          rubro:'Préstamos',            frec:'mensual', re:/pr[eé]stamo|cr[eé]dito|cuota/i },
+  { id:'otro',          ico:'📌', nombre:'Otro',              rubro:null,                   frec:'mensual', re:null },
 ];
+function tipoGastoRec(g){
+  const porId = TIPOS_GASTO_REC.find(t => t.id === (g && g.tipo));
+  if(porId) return porId;
+  const nombre = (g && g.nombre) || '';
+  return TIPOS_GASTO_REC.find(t => t.re && t.re.test(nombre)) || TIPOS_GASTO_REC[TIPOS_GASTO_REC.length - 1];
+}
+/* Busca el rubro del tipo: primero el propio (Luz, Agua…), si no, uno parecido */
+function rubroParaTipo(tipo, rubros){
+  if(!tipo || !tipo.rubro) return null;
+  const exacto = rubros.find(r => r.nombre.trim().toLowerCase() === tipo.rubro.toLowerCase());
+  if(exacto) return exacto;
+  return (tipo.re && rubros.find(r => tipo.re.test(r.nombre))) || null;
+}
 const FRECUENCIAS_TXT = { diario:'Todos los días', semanal:'Cada semana', quincenal:'Cada 15 días', mensual:'Cada mes', anual:'Cada año' };
+const VECES_AL_MES = { diario:30, semanal:52/12, quincenal:2, mensual:1, anual:1/12 };
+let filtroTipoGastoRec = '';
 
 async function vistaGastosRecurrentes(){
   const main = document.getElementById('main');
   const puedeCrear = tienePermiso('gastos_recurrentes', 'puede_crear');
-  main.innerHTML = encabezado('Gastos Recurrentes', 'Alquiler, luz, planilla y otros pagos que se repiten') + `
-    <div class="panel">
-      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:6px;">
-        ${puedeCrear ? '<button class="btn btn-primary" id="btn-nuevo-gasto-rec">＋ Nuevo gasto recurrente</button>' : ''}
-      </div>
-    </div>
-    <div id="tabla-gastos-rec-full"><div class="vacio">Cargando…</div></div>
+  main.innerHTML = encabezado('Gastos Recurrentes', 'Luz, agua, gas, alquiler y otros pagos que se repiten') + `
+    ${puedeCrear ? '<div class="barra-gastos-rec"><button class="btn btn-primary" id="btn-nuevo-gasto-rec">＋ Nuevo gasto recurrente</button></div>' : ''}
+    <div id="tabla-gastos-rec-full"><div class="panel"><div class="vacio">Cargando…</div></div></div>
   `;
   if(puedeCrear) document.getElementById('btn-nuevo-gasto-rec').addEventListener('click', ()=> abrirFormGastoRec());
   await cargarTablaGastosRecFull();
@@ -4739,17 +4901,27 @@ async function cargarTablaGastosRecFull(){
   if(!cont) return;
   const { data, error } = await sb.from('gastos_recurrentes').select('*, categorias_gasto(nombre), proveedores(nombre)')
     .eq('empresa_id', ESTADO.empresaActual).order('proximo_vencimiento');
-  if(error){ cont.innerHTML = '<div class="vacio">No se pudo cargar.</div>'; console.error(error); return; }
+  if(error){ cont.innerHTML = '<div class="panel"><div class="vacio">No se pudo cargar.</div></div>'; console.error(error); return; }
 
   const puedeEditar = tienePermiso('gastos_recurrentes', 'puede_editar');
   const puedeEliminar = tienePermiso('gastos_recurrentes', 'puede_eliminar');
   const puedeCrear = tienePermiso('gastos_recurrentes', 'puede_crear');
   // Último cambio de monto de cada gasto (para mostrar "antes era…")
   const ultimoCambio = {};
+  const ultimoPago = {};
   if(data.length){
-    const { data: hist } = await sb.from('historial_cambios').select('registro_id, valor_anterior, valor_nuevo, creado_en')
-      .eq('tabla', 'gastos_recurrentes').eq('campo', 'monto_estimado').order('creado_en', { ascending:false });
+    const [{ data: hist }, { data: recs }] = await Promise.all([
+      sb.from('historial_cambios').select('registro_id, valor_anterior, valor_nuevo, creado_en')
+        .eq('tabla', 'gastos_recurrentes').eq('campo', 'monto_estimado').order('creado_en', { ascending:false }),
+      sb.from('recibos').select('*').eq('empresa_id', ESTADO.empresaActual).eq('tipo', 'egreso')
+        .ilike('descripcion', 'Gasto recurrente:%').order('fecha', { ascending:false }).limit(400),
+    ]);
     (hist || []).forEach(h => { if(!ultimoCambio[h.registro_id]) ultimoCambio[h.registro_id] = h; });
+    (recs || []).forEach(r => {
+      const g = r.gasto_recurrente_id ? data.find(x => x.id === r.gasto_recurrente_id)
+        : data.find(x => (r.descripcion || '').startsWith(`Gasto recurrente: ${x.nombre}`));
+      if(g && !ultimoPago[g.id]) ultimoPago[g.id] = r;
+    });
   }
   const notaCambio = g => {
     const h = ultimoCambio[g.id]; if(!h) return '';
@@ -4757,8 +4929,11 @@ async function cargarTablaGastosRecFull(){
     if(!(ant > 0) || ant === nue) return '';
     return `<small class="${nue > ant ? 'monto-sube' : 'monto-baja'}">${nue > ant ? '▲ subió' : '▼ bajó'} (antes ${fmtMoney(ant)})</small>`;
   };
-  const activos = data.filter(g => g.activo);
-  const pausados = data.filter(g => !g.activo);
+  const tiposPresentes = TIPOS_GASTO_REC.filter(t => data.some(g => tipoGastoRec(g).id === t.id));
+  if(filtroTipoGastoRec && !tiposPresentes.some(t => t.id === filtroTipoGastoRec)) filtroTipoGastoRec = '';
+  const visibles = filtroTipoGastoRec ? data.filter(g => tipoGastoRec(g).id === filtroTipoGastoRec) : data;
+  const activos = visibles.filter(g => g.activo);
+  const pausados = visibles.filter(g => !g.activo);
 
   const grupos = [
     { titulo:'🔴 Atrasados', clase:'atrasado', items: activos.filter(g => diasEntre(g.proximo_vencimiento) < 0) },
@@ -4766,42 +4941,54 @@ async function cargarTablaGastosRecFull(){
     { titulo:'🟡 Este mes', clase:'mes', items: activos.filter(g => { const d = diasEntre(g.proximo_vencimiento); return d > 7 && d <= 31; }) },
     { titulo:'⚪ Más adelante', clase:'luego', items: activos.filter(g => diasEntre(g.proximo_vencimiento) > 31) },
   ];
-  const cuando = f => { const d = diasEntre(f); return d < 0 ? `Debía pagarse hace ${-d} día(s)` : d === 0 ? 'Toca pagar hoy' : d === 1 ? 'Toca pagar mañana' : `Toca pagar en ${d} días (${fmtFecha(f)})`; };
+  const cuando = f => { const d = diasEntre(f); return d < 0 ? `Atrasado ${-d} día(s) · tocaba el ${fmtFecha(f)}` : d === 0 ? 'Toca pagar hoy' : d === 1 ? 'Toca pagar mañana' : `Toca pagar el ${fmtFecha(f)} (en ${d} días)`; };
 
-  const tarjeta = (g, clase) => `
+  const tarjeta = (g, clase) => {
+    const t = tipoGastoRec(g), up = ultimoPago[g.id];
+    return `
     <div class="pago-fijo ${clase}">
+      <div class="pago-fijo-ico" title="${escHtml(t.nombre)}">${t.ico}</div>
       <div class="pago-fijo-info">
         <div class="pago-fijo-nombre">${escHtml(g.nombre)}</div>
-        <div class="pago-fijo-sub">${cuando(g.proximo_vencimiento)}</div>
-        <div class="pago-fijo-sub">${FRECUENCIAS_TXT[g.frecuencia] || g.frecuencia}${g.categorias_gasto ? ' · ' + escHtml(g.categorias_gasto.nombre) : ''}${g.proveedores ? ' · ' + escHtml(g.proveedores.nombre) : ''}</div>
+        <div class="pago-fijo-sub pago-fijo-cuando">${g.activo ? cuando(g.proximo_vencimiento) : 'En pausa'}</div>
+        <div class="pago-fijo-sub">${FRECUENCIAS_TXT[g.frecuencia] || g.frecuencia}${g.proveedores ? ' · ' + escHtml(g.proveedores.nombre) : ''}</div>
+        <div class="pago-fijo-sub">${up ? `Último pago: ${fmtFecha(up.fecha)} · ${fmtMoney(up.monto)}` : 'Todavía no se ha pagado desde aquí'}</div>
       </div>
       <div class="pago-fijo-monto">${puedeEditar
         ? `<button type="button" class="monto-editable" data-monto="${g.id}" title="Cambiar el monto">${fmtMoney(g.monto_estimado)} ✏️${notaCambio(g)}</button>`
         : `${fmtMoney(g.monto_estimado)}${notaCambio(g)}`}</div>
       <div class="pago-fijo-acciones">
         ${(puedeCrear && g.activo) ? `<button class="btn btn-primary" data-generar="${g.id}">Pagar ahora</button>` : ''}
+        ${(puedeEliminar && !g.activo) ? `<button class="btn btn-primary" data-toggle="${g.id}" data-activo="false">▶ Reanudar</button>` : ''}
         ${puedeEditar ? `<button class="btn btn-ghost btn-sm" data-editar="${g.id}">Editar</button>` : ''}
         ${(puedeEditar && g.activo) ? `<button class="btn btn-ghost btn-sm" data-saltar="${g.id}">Saltar este pago</button>` : ''}
-        ${puedeEliminar ? `<button class="btn btn-ghost btn-sm" data-toggle="${g.id}" data-activo="${g.activo}">${g.activo ? 'Pausar' : 'Reanudar'}</button>` : ''}
+        ${(puedeEliminar && g.activo) ? `<button class="btn btn-ghost btn-sm" data-toggle="${g.id}" data-activo="true">Pausar</button>` : ''}
         ${puedeEliminar ? `<button class="btn btn-ghost btn-sm" data-eliminar="${g.id}" data-nombre="${escHtml(g.nombre)}">Eliminar</button>` : ''}
       </div>
-    </div>`;
+    </div>`; };
 
   const sumar = lista => lista.reduce((a,g)=>a+Number(g.monto_estimado),0);
+  const alMes = activos.reduce((a,g)=> a + Number(g.monto_estimado) * (VECES_AL_MES[g.frecuencia] || 1), 0);
+  const filtro = tiposPresentes.length > 1 ? `<div class="filtro-tipos">
+      <button type="button" class="${filtroTipoGastoRec ? '' : 'activo'}" data-filtro-tipo="">Todos</button>
+      ${tiposPresentes.map(t => `<button type="button" class="${filtroTipoGastoRec === t.id ? 'activo' : ''}" data-filtro-tipo="${t.id}">${t.ico} ${t.nombre}</button>`).join('')}
+    </div>` : '';
   const resumen = activos.length ? `<div class="resumen-fijos">
       <div class="res ${grupos[0].items.length?'alerta':''}"><div class="t">🔴 Atrasados</div><div class="v">${fmtMoney(sumar(grupos[0].items))}</div><div class="t">${grupos[0].items.length} pago(s)</div></div>
       <div class="res"><div class="t">🟠 Esta semana</div><div class="v">${fmtMoney(sumar(grupos[1].items))}</div><div class="t">${grupos[1].items.length} pago(s)</div></div>
       <div class="res"><div class="t">🟡 Este mes</div><div class="v">${fmtMoney(sumar(grupos[2].items))}</div><div class="t">${grupos[2].items.length} pago(s)</div></div>
+      <div class="res"><div class="t">📅 Al mes, en total</div><div class="v">${fmtMoney(alMes)}</div><div class="t">aproximado</div></div>
     </div>` : '';
-  cont.innerHTML = resumen + (data.length === 0 ? `<div class="panel"><div class="vacio">Todavía no hay gastos recurrentes. Toca "Nuevo gasto recurrente" para agregar el primero (por ejemplo, el alquiler).</div></div>` : '')
+  cont.innerHTML = filtro + resumen + (data.length === 0 ? `<div class="panel"><div class="vacio">Todavía no hay gastos recurrentes. Toca "Nuevo gasto recurrente" y elige uno: luz, agua, gas, alquiler…</div></div>` : '')
     + grupos.filter(gr => gr.items.length).map(gr => `
       <div class="panel"><h3>${gr.titulo} <span class="conteo">${gr.items.length}</span></h3>
         ${gr.items.map(g => tarjeta(g, gr.clase)).join('')}
       </div>`).join('')
     + (pausados.length ? `<div class="panel"><h3>⏸ En pausa <span class="conteo">${pausados.length}</span></h3>
-        <div class="ayuda-corta" style="margin-bottom:8px;">Estos no avisan ni aparecen en pendientes hasta que los reanudes.</div>
+        <div class="ayuda-corta" style="margin-bottom:8px;">No avisan ni salen en pendientes hasta que los reanudes.</div>
         ${pausados.map(g => tarjeta(g, 'pausa')).join('')}</div>` : '');
 
+  cont.querySelectorAll('[data-filtro-tipo]').forEach(b => b.addEventListener('click', ()=>{ filtroTipoGastoRec = b.dataset.filtroTipo; cargarTablaGastosRecFull(); }));
   cont.querySelectorAll('[data-editar]').forEach(b=>{
     b.addEventListener('click', ()=> abrirFormGastoRec(data.find(x => x.id === b.dataset.editar)));
   });
@@ -4814,7 +5001,7 @@ async function cargarTablaGastosRecFull(){
       const sig = siguienteFecha(g.proximo_vencimiento, g.frecuencia);
       abrirModal(`
         <h3>Saltar "${escHtml(g.nombre)}"</h3>
-        <div class="ayuda-corta" style="margin-bottom:16px;">No se anotará ningún pago. Solo se pasa la fecha al <strong>${fmtFecha(sig)}</strong>. Úsalo si este mes no se paga o ya se pagó por otro lado.</div>
+        <div class="ayuda-corta" style="margin-bottom:16px;">No se anota ningún pago, solo pasa al <strong>${fmtFecha(sig)}</strong>. Úsalo si esta vez no se paga o ya se pagó por otro lado.</div>
         <div class="modal-acciones">
           <button type="button" class="btn btn-ghost" id="saltar-no">Cancelar</button>
           <button type="button" class="btn btn-primary" id="saltar-si">Sí, saltarlo</button>
@@ -4850,7 +5037,7 @@ async function cargarTablaGastosRecFull(){
 function abrirCambiarMonto(g){
   abrirModal(`
     <h3>Cambiar el monto de "${escHtml(g.nombre)}"</h3>
-    <div class="ayuda-corta" style="margin-bottom:12px;">Ahora es <strong>${fmtMoney(g.monto_estimado)}</strong>. El nuevo monto se usará desde el próximo pago, y queda guardado cuánto era antes.</div>
+    <div class="ayuda-corta" style="margin-bottom:12px;">Ahora es <strong>${fmtMoney(g.monto_estimado)}</strong>. El nuevo monto se usa desde el próximo pago y queda guardado cuánto era antes.</div>
     <div class="campo-inline" style="margin-bottom:6px;">
       <label>Nuevo monto</label>
       <input id="nuevo-monto" type="number" step="0.01" min="0.01" inputmode="decimal" value="${g.monto_estimado}">
@@ -4882,68 +5069,90 @@ async function abrirFormGastoRec(g){
     cargarRubros('egreso'),
     sb.from('proveedores').select('id, nombre').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).order('nombre'),
   ]);
+  let tipoSel = editando ? tipoGastoRec(g) : null;
   abrirModal(`
     <h3>${editando ? 'Editar gasto recurrente' : 'Nuevo gasto recurrente'}</h3>
-    ${editando ? '' : `<div class="ayuda-corta" style="margin-bottom:8px;">Toca uno para empezar más rápido:</div>
-    <div class="plantillas-rapidas">${PLANTILLAS_FIJOS.map((t,i)=>`<button type="button" data-plantilla="${i}">${t.ico} ${t.nombre}</button>`).join('')}</div>`}
     <form id="form-gasto-rec">
-      <div class="grid-form" style="grid-template-columns:1fr 1fr;">
-        <div class="campo-inline" style="grid-column:1/-1;"><label>¿Qué se paga?</label><input name="nombre" value="${editando ? escHtml(g.nombre) : ''}" placeholder="Ej. Alquiler del local" required></div>
-        <div class="campo-inline"><label>¿Cuánto es (aproximado)?</label><input name="monto_estimado" type="number" step="0.01" min="0.01" inputmode="decimal" value="${editando ? g.monto_estimado : ''}" required></div>
-        <div class="campo-inline">
-          <label>¿Cada cuánto se paga?</label>
-          <select name="frecuencia" required>
-            ${Object.keys(FRECUENCIAS_TXT).map(k => `<option value="${k}" ${(editando ? g.frecuencia : 'mensual')===k ? 'selected':''}>${FRECUENCIAS_TXT[k]}</option>`).join('')}
-          </select>
-        </div>
-        <div class="campo-inline"><label>¿Cuándo toca el próximo pago?</label><input name="proximo_vencimiento" type="date" value="${editando ? g.proximo_vencimiento : ''}" required></div>
-        <div class="campo-inline">
-          <label>Rubro (¿de qué gasto es?)</label>
-          <select name="categoria_id" required>
-            <option value="">Elige uno…</option>
-            ${rubros.map(c => `<option value="${c.id}" ${editando && g.categoria_id===c.id ? 'selected':''}>${escHtml(c.nombre)}</option>`).join('')}
-          </select>
-        </div>
+      <div class="anotar-paso" style="margin-top:0;">1. ¿Qué se paga?</div>
+      <div class="tipos-gasto-rec">
+        ${TIPOS_GASTO_REC.map(t => `<button type="button" class="tipo-gasto ${tipoSel && tipoSel.id === t.id ? 'activo' : ''}" data-tipo-gasto="${t.id}"><span>${t.ico}</span>${t.nombre}</button>`).join('')}
       </div>
-      <details class="mas-opciones" ${editando && (g.proveedor_id || Number(g.recordatorio_dias_antes) !== 3) ? 'open' : ''}>
-        <summary>Más opciones (aviso y proveedor)</summary>
+      <div id="gasto-rec-campos" class="${tipoSel ? '' : 'oculto'}">
+        <div class="anotar-paso">2. Los datos</div>
         <div class="grid-form" style="grid-template-columns:1fr 1fr;">
-        <div class="campo-inline"><label>Avisarme (días antes)</label><input name="recordatorio_dias_antes" type="number" min="0" value="${editando ? g.recordatorio_dias_antes : 3}"></div>
-        <div class="campo-inline">
-          <label>¿Se lo debes a un proveedor? (opcional)</label>
-          <select name="proveedor_id">
-            <option value="">No, se paga directo</option>
-            ${(proveedores.data||[]).map(p => `<option value="${p.id}" ${editando && g.proveedor_id===p.id ? 'selected':''}>${escHtml(p.nombre)}</option>`).join('')}
-          </select>
+          <div class="campo-inline" style="grid-column:1/-1;"><label>Nombre (cómo lo reconoces)</label><input name="nombre" value="${editando ? escHtml(g.nombre) : ''}" placeholder="Ej. Luz del local" required></div>
+          <div class="campo-inline"><label>¿Cuánto es (aproximado)?</label><input name="monto_estimado" type="number" step="0.01" min="0.01" inputmode="decimal" value="${editando ? g.monto_estimado : ''}" required></div>
+          <div class="campo-inline">
+            <label>¿Cada cuánto se paga?</label>
+            <select name="frecuencia" required>
+              ${Object.keys(FRECUENCIAS_TXT).map(k => `<option value="${k}" ${(editando ? g.frecuencia : 'mensual')===k ? 'selected':''}>${FRECUENCIAS_TXT[k]}</option>`).join('')}
+            </select>
+          </div>
+          <div class="campo-inline" style="grid-column:1/-1;"><label>¿Cuándo toca el próximo pago?</label><input name="proximo_vencimiento" type="date" value="${editando ? g.proximo_vencimiento : ''}" required></div>
+          <div class="campo-inline oculto" id="gasto-rec-rubro-visible" style="grid-column:1/-1;"></div>
         </div>
-        </div>
-      </details>
-      <div class="ayuda-corta" style="margin-bottom:10px;">
-        Si eliges proveedor, al "Pagar ahora" se crea una <strong>factura por pagar</strong> a su nombre. Si no, se anota directo como <strong>gasto</strong> y sale de la caja que elijas.
+        <details class="mas-opciones" id="gasto-rec-mas" ${editando && (g.proveedor_id || Number(g.recordatorio_dias_antes) !== 3) ? 'open' : ''}>
+          <summary>Más opciones (rubro, aviso y a quién se le paga)</summary>
+          <div class="grid-form" style="grid-template-columns:1fr 1fr;">
+            <div class="campo-inline" id="gasto-rec-rubro-wrap" style="grid-column:1/-1;">
+              <label>Rubro (dónde sale en Reportes)</label>
+              <select name="categoria_id">
+                <option value="">Elige uno…</option>
+                ${rubros.map(c => `<option value="${c.id}" ${editando && g.categoria_id===c.id ? 'selected':''}>${escHtml(c.nombre)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="campo-inline"><label>Avisarme (días antes)</label><input name="recordatorio_dias_antes" type="number" min="0" value="${editando ? g.recordatorio_dias_antes : 3}"></div>
+            <div class="campo-inline">
+              <label>¿A quién se le paga? (opcional)</label>
+              <select name="proveedor_id">
+                <option value="">No importa</option>
+                ${(proveedores.data||[]).map(p => `<option value="${p.id}" ${editando && g.proveedor_id===p.id ? 'selected':''}>${escHtml(p.nombre)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </details>
+        ${editando ? `<button type="button" class="btn btn-ghost btn-sm" id="btn-ver-historial-monto" style="margin:4px 0 14px;">Ver cómo ha cambiado el monto</button>` : ''}
       </div>
-      ${editando ? `<button type="button" class="btn btn-ghost btn-sm" id="btn-ver-historial-monto" style="margin-bottom:14px;">Ver cómo ha cambiado el monto</button>` : ''}
       <div class="modal-acciones">
         <button type="button" class="btn btn-ghost" id="btn-cancelar-gasto-rec">Cancelar</button>
         <button type="submit" class="btn btn-primary">${editando ? 'Guardar cambios' : 'Crear'}</button>
       </div>
     </form>
   `);
-  document.getElementById('btn-cancelar-gasto-rec').addEventListener('click', cerrarModal);
-  document.querySelectorAll('[data-plantilla]').forEach(b => b.addEventListener('click', ()=>{
-    const t = PLANTILLAS_FIJOS[Number(b.dataset.plantilla)];
-    const f = document.getElementById('form-gasto-rec');
-    f.elements.nombre.value = t.nombre;
-    f.elements.frecuencia.value = t.frec;
-    const op = [...f.elements.categoria_id.options].find(o => t.rubro.test(o.textContent));
-    if(op) f.elements.categoria_id.value = op.value;
-    f.elements.monto_estimado.focus();
+  const f = document.getElementById('form-gasto-rec');
+  const selRubro = f.elements.categoria_id;
+  // Rubro: si el tipo tiene el suyo, se pone solo; si no, se pide a la vista
+  const ponerRubro = (cambiarNombre) => {
+    const r = rubroParaTipo(tipoSel, rubros);
+    if(r && (!editando || cambiarNombre)) selRubro.value = r.id;
+    const visible = document.getElementById('gasto-rec-rubro-visible');
+    const wrap = document.getElementById('gasto-rec-rubro-wrap');
+    const falta = !selRubro.value;
+    if(falta){ visible.classList.remove('oculto'); visible.appendChild(wrap); }
+    else if(wrap.parentElement === visible){ document.querySelector('#gasto-rec-mas .grid-form').prepend(wrap); visible.classList.add('oculto'); }
+  };
+  f.querySelectorAll('[data-tipo-gasto]').forEach(b => b.addEventListener('click', ()=>{
+    const anterior = tipoSel;
+    tipoSel = TIPOS_GASTO_REC.find(t => t.id === b.dataset.tipoGasto);
+    f.querySelectorAll('[data-tipo-gasto]').forEach(x => x.classList.toggle('activo', x === b));
+    document.getElementById('gasto-rec-campos').classList.remove('oculto');
+    const nom = f.elements.nombre;
+    if(!nom.value || (anterior && nom.value === anterior.nombre)) nom.value = tipoSel.id === 'otro' ? '' : tipoSel.nombre;
+    if(!editando) f.elements.frecuencia.value = tipoSel.frec;
+    ponerRubro(true);
+    (nom.value ? f.elements.monto_estimado : nom).focus();
   }));
+  if(tipoSel) ponerRubro(false);
+  document.getElementById('btn-cancelar-gasto-rec').addEventListener('click', cerrarModal);
   document.getElementById('btn-ver-historial-monto')?.addEventListener('click', ()=> abrirHistorialCambios('gastos_recurrentes', g.id, `Monto — ${g.nombre}`));
-  document.getElementById('form-gasto-rec').addEventListener('submit', async (ev)=>{
+  f.addEventListener('submit', async (ev)=>{
     ev.preventDefault();
+    if(!tipoSel){ mostrarToast('Primero elige qué se paga (luz, agua, gas…).'); return; }
     const fd = new FormData(ev.target);
+    if(!fd.get('categoria_id')){ ponerRubro(false); mostrarToast('Elige el rubro.'); selRubro.focus(); return; }
     const payload = {
       nombre: fd.get('nombre'),
+      tipo: tipoSel.id,
       monto_estimado: Number(fd.get('monto_estimado')),
       frecuencia: fd.get('frecuencia'),
       categoria_id: fd.get('categoria_id') || null,
@@ -4953,12 +5162,12 @@ async function abrirFormGastoRec(g){
     };
     let error;
     if(editando){
-      ({ error } = await sb.from('gastos_recurrentes').update(payload).eq('id', g.id));
+      ({ error } = await guardarTolerante(p => sb.from('gastos_recurrentes').update(p).eq('id', g.id), payload, ['tipo']));
       if(!error) await registrarHistorialCambio('gastos_recurrentes', g.id, 'monto_estimado', g.monto_estimado, payload.monto_estimado);
     } else {
       payload.creado_por = ESTADO.usuario.id;
       payload.empresa_id = ESTADO.empresaActual;
-      ({ error } = await sb.from('gastos_recurrentes').insert(payload));
+      ({ error } = await guardarTolerante(p => sb.from('gastos_recurrentes').insert(p), payload, ['tipo']));
     }
     if(error){ mostrarToast('No se pudo guardar.'); console.error(error); return; }
     cerrarModal();
@@ -4969,10 +5178,14 @@ async function abrirFormGastoRec(g){
 
 async function abrirConfirmarGenerar(g){
   const siguiente = siguienteFecha(g.proximo_vencimiento, g.frecuencia);
-  const { data: cuentas } = await sb.from('cuentas').select('id, nombre').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).order('nombre');
+  const [{ data: cuentas }, { data: metodos }] = await Promise.all([
+    sb.from('cuentas').select('id, nombre, tipo').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).order('nombre'),
+    sb.from('metodos_pago').select('id, nombre').eq('empresa_id', ESTADO.empresaActual).order('nombre'),
+  ]);
   const defecto = (cuentas || []).find(c => /general/i.test(c.nombre)) || (cuentas || [])[0];
+  const tipoG = tipoGastoRec(g);
   abrirModal(`
-    <h3>Pagar "${escHtml(g.nombre)}"</h3>
+    <h3>${tipoG.ico} Pagar "${escHtml(g.nombre)}"</h3>
     <div class="grid-form" style="grid-template-columns:1fr 1fr; margin-bottom:12px;">
       <div class="campo-inline">
         <label>¿Cuánto es esta vez?</label>
@@ -4983,6 +5196,7 @@ async function abrirConfirmarGenerar(g){
         <input id="generar-fecha" type="date" value="${hoyLocal()}">
       </div>
     </div>
+    <div class="grid-form" style="grid-template-columns:1fr; margin-bottom:4px;">${htmlMetodoPago('generar', metodos || [])}</div>
     <div class="campo-inline" style="margin-bottom:12px;">
       <label>¿De qué caja o banco sale el dinero?</label>
       <select id="generar-cuenta">
@@ -5001,6 +5215,7 @@ async function abrirConfirmarGenerar(g){
     </div>
   `);
   document.getElementById('btn-cancelar-generar').addEventListener('click', cerrarModal);
+  const mpGenerar = activarMetodoPago('generar', metodos || [], { cuentas: cuentas || [], selectCuenta: document.getElementById('generar-cuenta') });
   const inpMonto = document.getElementById('generar-monto');
   const actualizarDif = ()=>{
     const n = Number(inpMonto.value), d = n - Number(g.monto_estimado);
@@ -5017,16 +5232,19 @@ async function abrirConfirmarGenerar(g){
     if(!(monto > 0)){ mostrarToast('Escribe cuánto es.'); return; }
     const boton = document.getElementById('btn-confirmar-generar');
     boton.disabled = true; boton.textContent = 'Guardando…';
-    const { data: reciboNuevo, error } = await sb.from('recibos').insert({
+    const mp = mpGenerar.leer();
+    const { data: reciboNuevo, error } = await guardarTolerante(p => sb.from('recibos').insert(p).select('id').single(), {
       tipo: 'egreso',
       monto,
       fecha: document.getElementById('generar-fecha').value || hoyLocal(),
       categoria_id: g.categoria_id,
       cuenta_id: document.getElementById('generar-cuenta').value || null,
-      descripcion: `Gasto recurrente: ${g.nombre}${g.proveedor_id && g.proveedores ? ' — ' + g.proveedores.nombre : ''}`,
+      metodo_pago_id: mp.metodoId,
+      gasto_recurrente_id: g.id,
+      descripcion: `Gasto recurrente: ${g.nombre}${g.proveedor_id && g.proveedores ? ' — ' + g.proveedores.nombre : ''}${mp.ref ? ' · ' + mp.texto : ''}`,
       creado_por: ESTADO.usuario.id,
       empresa_id: ESTADO.empresaActual,
-    }).select('id').single();
+    }, ['gasto_recurrente_id']);
     if(error){ boton.disabled = false; boton.textContent = 'Sí, pagar'; mostrarToast('No se pudo guardar.'); console.error(error); return; }
     const guardarNuevo = !document.getElementById('fila-guardar-monto').classList.contains('oculto')
       && document.getElementById('guardar-monto-nuevo').checked && Math.abs(monto - Number(g.monto_estimado)) > 0.004;
@@ -5784,7 +6002,7 @@ async function vistaNomina(){
     b.addEventListener('click', ()=>{ subtabNomina = b.dataset.tab; vistaNomina(); });
   });
   const AYUDA_NOMINA = {
-    empleados:'Aquí están las personas a quienes les pagas, con su puesto y salario.',
+    empleados:'Tus empleados en dos grupos: en planilla y fuera de planilla. Los desactivados quedan abajo.',
     pagos:'Todo lo que ya se les pagó (sueldos, adelantos y bonos). Puedes imprimir cada comprobante.',
     resumen:'Cuánto se le ha pagado a cada empleado durante el año.',
     planilla:'Arma la hoja de pago de todos, imprímela para que firmen y, si quieres, registra los pagos al mismo tiempo.',
@@ -5800,20 +6018,12 @@ async function pintarEmpleados(){
   const cont = document.getElementById('nomina-contenido');
   const puedeCrear = tienePermiso('nomina', 'puede_crear');
   cont.innerHTML = `
-    <div class="panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink-soft);">
-          <input type="checkbox" id="empleados-mostrar-inactivos"> Mostrar inactivos
-        </label>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          ${puedeCrear ? '<button class="btn btn-ghost" id="btn-pagar-a-todos">🖨️ Pagar a todos (planilla)</button>' : ''}
-          ${puedeCrear ? '<button class="btn btn-primary" id="btn-nuevo-empleado">＋ Nuevo empleado</button>' : ''}
-        </div>
-      </div>
-      <div id="tabla-empleados"><div class="vacio">Cargando…</div></div>
+    <div class="panel barra-nomina">
+      ${puedeCrear ? '<button class="btn btn-primary" id="btn-nuevo-empleado">＋ Nuevo empleado</button>' : ''}
+      ${puedeCrear ? '<button class="btn btn-ghost" id="btn-pagar-a-todos">🖨️ Pagar planilla y firmar</button>' : ''}
     </div>
+    <div id="tabla-empleados"><div class="panel"><div class="vacio">Cargando…</div></div></div>
   `;
-  document.getElementById('empleados-mostrar-inactivos').addEventListener('change', cargarTablaEmpleados);
   if(puedeCrear) document.getElementById('btn-nuevo-empleado').addEventListener('click', ()=> abrirFormEmpleado());
   if(puedeCrear) document.getElementById('btn-pagar-a-todos').addEventListener('click', ()=>{ subtabNomina = 'planilla'; vistaNomina(); });
   await cargarTablaEmpleados();
@@ -5821,11 +6031,9 @@ async function pintarEmpleados(){
 
 async function cargarTablaEmpleados(){
   const cont = document.getElementById('tabla-empleados');
-  const mostrarInactivos = document.getElementById('empleados-mostrar-inactivos')?.checked;
-  let q = sb.from('empleados').select('*').eq('empresa_id', ESTADO.empresaActual).order('nombre');
-  if(!mostrarInactivos) q = q.eq('activo', true);
-  const { data, error } = await q;
-  if(error){ cont.innerHTML = '<div class="vacio">No se pudo cargar.</div>'; return; }
+  if(!cont) return;
+  const { data, error } = await sb.from('empleados').select('*').eq('empresa_id', ESTADO.empresaActual).order('nombre');
+  if(error){ cont.innerHTML = '<div class="panel"><div class="vacio">No se pudo cargar.</div></div>'; return; }
 
   const puedeEditar = tienePermiso('nomina', 'puede_editar');
   const puedeEliminar = tienePermiso('nomina', 'puede_eliminar');
@@ -5851,38 +6059,70 @@ async function cargarTablaEmpleados(){
     pagado += adel;
     return { pagado, completo, texto, adel, tieneQuincenas: !!(q1 || q2), siguienteQ: q1 ? 'Q2' : 'Q1' };
   };
-  const activosLista = data.filter(e => e.activo);
   const estados = {}; data.forEach(e => { estados[e.id] = estadoMes(e); });
-  const totalPlanilla = activosLista.reduce((a, e) => a + Number(e.salario_mensual), 0);
-  const totalPagado = activosLista.reduce((a, e) => a + Math.min(estados[e.id].pagado, Number(e.salario_mensual)), 0);
-  const faltan = activosLista.filter(e => !estados[e.id].completo).length;
-  const resumenHtml = activosLista.length ? `<div class="resumen-nomina">
-      <div class="res"><div class="t">Empleados activos</div><div class="v">${activosLista.length}</div></div>
-      <div class="res"><div class="t">Planilla del mes (sueldos)</div><div class="v">${fmtMoney(totalPlanilla)}</div></div>
-      <div class="res"><div class="t">Ya pagado este mes</div><div class="v">${fmtMoney(totalPagado)}</div></div>
-      <div class="res"><div class="t">Falta por pagar</div><div class="v" style="${faltan ? 'color:var(--danger);' : ''}">${fmtMoney(Math.max(0, totalPlanilla - totalPagado))}</div><div class="t">${faltan ? faltan + ' empleado(s)' : 'Todos pagados 👍'}</div></div>
-    </div>` : '';
+  const activos = data.filter(e => e.activo);
+  const enPlanilla = activos.filter(e => e.en_planilla !== false);
+  const fuera = activos.filter(e => e.en_planilla === false);
+  const inactivos = data.filter(e => !e.activo);
+  const nombreMes = MESES_LARGOS[Number(mes.slice(5)) - 1];
 
-  cont.innerHTML = resumenHtml + (data.length ? `
-    <table class="tabla">
-      <thead><tr><th>Nombre</th><th>Puesto</th><th class="num">Salario mensual</th><th>${MESES_LARGOS[Number(mes.slice(5)) - 1]}</th><th></th></tr></thead>
-      <tbody>
-        ${data.map(e => { const st = estados[e.id]; return `<tr>
-          <td>${escHtml(e.nombre)}${e.activo ? '' : ' <span class="estado-pago">(inactivo)</span>'}</td>
-          <td>${escHtml(e.puesto || '—')}</td>
-          <td class="num">${fmtMoney(e.salario_mensual)}</td>
-          <td><span class="estado-pago ${e.activo ? (st.completo ? 'ok' : 'falta') : ''}">${e.activo ? st.texto : '—'}</span>${st.adel > 0 ? `<div class="ayuda-corta">Adelantos: ${fmtMoney(st.adel)}</div>` : ''}</td>
-          <td style="white-space:nowrap;">
-            ${(puedePagar && e.activo) ? `<button class="btn btn-primary btn-sm" data-pagar-emp="${e.id}">Pagar</button>` : ''}
-            ${puedeEditar ? `<button class="btn btn-ghost btn-sm" data-editar="${e.id}">Editar</button>` : ''}
-            ${puedeEliminar ? `<button class="btn btn-ghost btn-sm" data-toggle="${e.id}" data-activo="${e.activo}">${e.activo ? 'Desactivar' : 'Activar'}</button>` : ''}
-            ${puedeEliminar ? `<button class="btn btn-ghost btn-sm" data-eliminar="${e.id}" data-nombre="${escHtml(e.nombre)}">Eliminar</button>` : ''}
-          </td>
-        </tr>`; }).join('')}
-      </tbody>
-    </table>
-  ` : `<div class="vacio">No hay empleados registrados. Toca "Nuevo empleado" para agregar el primero.</div>`);
+  const totales = lista => {
+    const total = lista.reduce((a, e) => a + Number(e.salario_mensual), 0);
+    const pagado = lista.reduce((a, e) => a + Math.min(estados[e.id].pagado, Number(e.salario_mensual)), 0);
+    return { total, pagado, falta: Math.max(0, total - pagado), faltan: lista.filter(e => !estados[e.id].completo).length };
+  };
+  const tp = totales(enPlanilla), tf = totales(fuera);
 
+  const filaActivo = e => { const st = estados[e.id]; return `<tr>
+      <td><strong>${escHtml(e.nombre)}</strong>${e.puesto ? `<div class="ayuda-corta">${escHtml(e.puesto)}</div>` : ''}</td>
+      <td class="num">${fmtMoney(e.salario_mensual)}</td>
+      <td><span class="estado-pago ${st.completo ? 'ok' : 'falta'}">${st.texto}</span>${st.adel > 0 ? `<div class="ayuda-corta">Adelantos: ${fmtMoney(st.adel)}</div>` : ''}</td>
+      <td style="white-space:nowrap;">
+        ${puedePagar ? `<button class="btn btn-primary btn-sm" data-pagar-emp="${e.id}">Pagar</button>` : ''}
+        ${puedeEditar ? `<button class="btn btn-ghost btn-sm" data-editar="${e.id}">Editar</button>` : ''}
+        ${puedeEditar ? `<button class="btn btn-ghost btn-sm" data-mover="${e.id}">${e.en_planilla === false ? 'Pasar a planilla' : 'Pasar a fuera de planilla'}</button>` : ''}
+        ${puedeEliminar ? `<button class="btn btn-ghost btn-sm" data-desactivar="${e.id}">Desactivar</button>` : ''}
+      </td>
+    </tr>`; };
+
+  const tablaGrupo = (lista, t, titulo, nota, vacio) => `
+    <div class="panel grupo-nomina">
+      <div class="grupo-nomina-cab">
+        <div><h3 style="margin:0;">${titulo} <span class="conteo">${lista.length}</span></h3><div class="ayuda-corta">${nota}</div></div>
+        ${lista.length ? `<div class="grupo-nomina-tot">
+          <div><span>Sueldos del mes</span><b>${fmtMoney(t.total)}</b></div>
+          <div><span>Ya pagado</span><b>${fmtMoney(t.pagado)}</b></div>
+          <div><span>Falta</span><b style="${t.falta > 0 ? 'color:var(--danger);' : ''}">${t.falta > 0 ? fmtMoney(t.falta) : '✓ Todo pagado'}</b></div>
+        </div>` : ''}
+      </div>
+      ${lista.length ? `<table class="tabla">
+        <thead><tr><th>Nombre</th><th class="num">Sueldo al mes</th><th>${nombreMes}</th><th></th></tr></thead>
+        <tbody>${lista.map(filaActivo).join('')}</tbody>
+      </table>` : `<div class="vacio">${vacio}</div>`}
+    </div>`;
+
+  cont.innerHTML = (activos.length || inactivos.length) ? (
+      tablaGrupo(enPlanilla, tp, '👥 En planilla', 'Salen en la hoja para firmar.', 'Nadie en planilla todavía.')
+    + tablaGrupo(fuera, tf, '🤝 Fuera de planilla', 'Se les paga, pero no van en la planilla ni en la hoja para firmar.', 'Nadie fuera de planilla. Al crear o editar un empleado puedes marcarlo así.')
+    + (inactivos.length ? `<div class="panel grupo-inactivos">
+        <h3 style="margin:0 0 4px;">🚫 Desactivados <span class="conteo">${inactivos.length}</span></h3>
+        <div class="ayuda-corta" style="margin-bottom:10px;">Ya no salen en pagos ni en la planilla. Si alguno se desactivó por error, tócale <strong>Volver a activar</strong>.</div>
+        <table class="tabla">
+          <thead><tr><th>Nombre</th><th class="num">Sueldo al mes</th><th>Iba en</th><th></th></tr></thead>
+          <tbody>${inactivos.map(e => `<tr>
+            <td><strong>${escHtml(e.nombre)}</strong>${e.puesto ? `<div class="ayuda-corta">${escHtml(e.puesto)}</div>` : ''}</td>
+            <td class="num">${fmtMoney(e.salario_mensual)}</td>
+            <td>${e.en_planilla === false ? 'Fuera de planilla' : 'Planilla'}</td>
+            <td style="white-space:nowrap;">
+              ${puedeEliminar ? `<button class="btn btn-primary btn-sm" data-reactivar="${e.id}">↩ Volver a activar</button>` : ''}
+              ${puedeEliminar ? `<button class="btn btn-ghost btn-sm" data-eliminar="${e.id}" data-nombre="${escHtml(e.nombre)}">Eliminar</button>` : ''}
+            </td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>` : '')
+    ) : `<div class="panel"><div class="vacio">No hay empleados registrados. Toca "Nuevo empleado" para agregar el primero.</div></div>`;
+
+  const buscar = id => data.find(x => x.id === id);
   cont.querySelectorAll('[data-pagar-emp]').forEach(b=>{
     b.addEventListener('click', ()=>{
       const st = estados[b.dataset.pagarEmp];
@@ -5891,22 +6131,51 @@ async function cargarTablaEmpleados(){
         : { empleadoId: b.dataset.pagarEmp, tipo: 'mensual' });
     });
   });
-
-  cont.querySelectorAll('[data-editar]').forEach(b=>{
-    b.addEventListener('click', ()=> abrirFormEmpleado(data.find(x => x.id === b.dataset.editar)));
-  });
-  cont.querySelectorAll('[data-toggle]').forEach(b=>{
-    b.addEventListener('click', async ()=>{
-      const activo = b.dataset.activo === 'true';
-      const empleado = data.find(x => x.id === b.dataset.toggle);
-      const { error } = await sb.from('empleados').update({ activo: !activo }).eq('id', b.dataset.toggle);
-      if(error){ mostrarToast('No se pudo actualizar.'); return; }
-      registrarAuditoria('empleados', b.dataset.toggle, activo ? 'desactivar' : 'activar', empleado?.nombre);
-      cargarTablaEmpleados();
-    });
-  });
+  cont.querySelectorAll('[data-editar]').forEach(b=> b.addEventListener('click', ()=> abrirFormEmpleado(buscar(b.dataset.editar))));
+  cont.querySelectorAll('[data-mover]').forEach(b=> b.addEventListener('click', async ()=>{
+    const e = buscar(b.dataset.mover);
+    const nuevo = e.en_planilla === false;
+    const { error } = await sb.from('empleados').update({ en_planilla: nuevo }).eq('id', e.id);
+    if(error){ mostrarToast(esErrorColumna(error) ? 'Falta correr la migración 038 en Supabase.' : 'No se pudo cambiar.'); console.error(error); return; }
+    registrarAuditoria('empleados', e.id, 'editar', `${e.nombre}: ${nuevo ? 'pasa a planilla' : 'pasa a fuera de planilla'}`);
+    mostrarToast(`${e.nombre} ahora está ${nuevo ? 'en planilla' : 'fuera de planilla'}.`);
+    cargarTablaEmpleados();
+  }));
+  cont.querySelectorAll('[data-desactivar]').forEach(b=> b.addEventListener('click', ()=> confirmarDesactivarEmpleado(buscar(b.dataset.desactivar))));
+  cont.querySelectorAll('[data-reactivar]').forEach(b=> b.addEventListener('click', async ()=>{
+    const e = buscar(b.dataset.reactivar);
+    const { error } = await sb.from('empleados').update({ activo: true }).eq('id', e.id);
+    if(error){ mostrarToast('No se pudo activar.'); console.error(error); return; }
+    registrarAuditoria('empleados', e.id, 'activar', e.nombre);
+    mostrarToast(`${e.nombre} está activo otra vez.`);
+    cargarTablaEmpleados();
+  }));
   cont.querySelectorAll('[data-eliminar]').forEach(b=>{
     b.addEventListener('click', ()=> confirmarEliminarCatalogo('empleados', b.dataset.eliminar, b.dataset.nombre, cargarTablaEmpleados));
+  });
+}
+
+function confirmarDesactivarEmpleado(e){
+  abrirModal(`
+    <h3>¿Desactivar a ${escHtml(e.nombre)}?</h3>
+    <div class="ayuda-corta" style="margin-bottom:16px;">Ya no saldrá en pagos ni en la planilla. Sus pagos anteriores no se borran.<br>Si te equivocas, lo encuentras abajo en <strong>Desactivados</strong> y lo vuelves a activar.</div>
+    <div class="modal-acciones">
+      <button type="button" class="btn btn-ghost" id="desact-no">Cancelar</button>
+      <button type="button" class="btn btn-primary" id="desact-si">Sí, desactivar</button>
+    </div>`);
+  document.getElementById('desact-no').addEventListener('click', cerrarModal);
+  document.getElementById('desact-si').addEventListener('click', async ()=>{
+    const { error } = await sb.from('empleados').update({ activo: false }).eq('id', e.id);
+    if(error){ mostrarToast('No se pudo desactivar.'); console.error(error); return; }
+    registrarAuditoria('empleados', e.id, 'desactivar', e.nombre);
+    cerrarModal();
+    cargarTablaEmpleados();
+    mostrarToastDeshacer(`${e.nombre} quedó desactivado.`, async ()=>{
+      await sb.from('empleados').update({ activo: true }).eq('id', e.id);
+      registrarAuditoria('empleados', e.id, 'activar', `${e.nombre} (deshecho)`);
+      mostrarToast(`${e.nombre} está activo otra vez.`);
+      cargarTablaEmpleados();
+    });
   });
 }
 
@@ -5920,6 +6189,12 @@ function abrirFormEmpleado(e){
         <div class="campo-inline"><label>Puesto</label><input name="puesto" value="${editando && e.puesto ? e.puesto : ''}"></div>
         <div class="campo-inline"><label>Salario mensual</label><input name="salario_mensual" type="number" step="0.01" min="0.01" value="${editando ? e.salario_mensual : ''}" required></div>
         <div class="campo-inline"><label>Fecha de ingreso</label><input name="fecha_ingreso" type="date" value="${editando ? e.fecha_ingreso : hoyLocal()}" required></div>
+        <div class="campo-inline" style="grid-column:1/-1;"><label>¿Cómo se le paga?</label>
+          <div class="opciones-planilla">
+            <label class="opcion-planilla"><input type="radio" name="en_planilla" value="si" ${(!editando || e.en_planilla !== false) ? 'checked' : ''}><span><b>👥 En planilla</b><small>Sale en la hoja para firmar</small></span></label>
+            <label class="opcion-planilla"><input type="radio" name="en_planilla" value="no" ${(editando && e.en_planilla === false) ? 'checked' : ''}><span><b>🤝 Fuera de planilla</b><small>Se le paga aparte</small></span></label>
+          </div>
+        </div>
       </div>
       ${editando ? `<button type="button" class="btn btn-ghost btn-sm" id="btn-ver-historial-salario" style="margin-bottom:14px;">Ver historial de cambios de salario</button>` : ''}
       <div class="modal-acciones">
@@ -5938,14 +6213,15 @@ function abrirFormEmpleado(e){
       puesto: fd.get('puesto') || null,
       salario_mensual: Number(fd.get('salario_mensual')),
       fecha_ingreso: fd.get('fecha_ingreso'),
+      en_planilla: fd.get('en_planilla') !== 'no',
     };
     let error;
     if(editando){
-      ({ error } = await sb.from('empleados').update(payload).eq('id', e.id));
+      ({ error } = await guardarTolerante(p => sb.from('empleados').update(p).eq('id', e.id), payload, ['en_planilla']));
       if(!error) await registrarHistorialCambio('empleados', e.id, 'salario_mensual', e.salario_mensual, payload.salario_mensual);
     } else {
       payload.empresa_id = ESTADO.empresaActual;
-      ({ error } = await sb.from('empleados').insert(payload));
+      ({ error } = await guardarTolerante(p => sb.from('empleados').insert(p), payload, ['en_planilla']));
     }
     if(error){ mostrarToast('No se pudo guardar.'); console.error(error); return; }
     cerrarModal();
@@ -6168,14 +6444,19 @@ async function cargarResumenNomina(){
 }
 
 /* ---------- Planilla general para firmar (imprimible / PDF) ---------- */
+let PLANILLA_GEN = { metodos: [], cuentas: [], mp: null };
 async function pintarPlanillaParaFirmar(){
   const cont = document.getElementById('nomina-contenido');
-  const { data: cuentas } = await sb.from('cuentas').select('id, nombre').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).order('nombre');
+  const [{ data: cuentas }, { data: metodos }] = await Promise.all([
+    sb.from('cuentas').select('id, nombre, tipo').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).order('nombre'),
+    sb.from('metodos_pago').select('id, nombre').eq('empresa_id', ESTADO.empresaActual).order('nombre'),
+  ]);
+  PLANILLA_GEN = { metodos: metodos || [], cuentas: cuentas || [], mp: null };
   cont.innerHTML = `
     <div class="panel">
       <h3>Generar planilla para firmar</h3>
       <div class="desc" style="margin:-8px 0 14px; font-size:12.5px;">
-        Arma una hoja con los empleados activos, su monto y una línea para firma de recibido — para imprimir o guardar como PDF. Puedes ajustar días, concepto y monto de cada quien antes de imprimir.
+        Arma la hoja con los empleados <strong>en planilla</strong>, su monto y una línea para firma. Los de fuera de planilla no salen aquí.
       </div>
       <div class="grid-form" style="grid-template-columns:1fr 1fr 1fr 1fr;">
         <div class="campo-inline">
@@ -6198,9 +6479,10 @@ async function pintarPlanillaParaFirmar(){
           <label>Pagar desde (si vas a registrar)</label>
           <select id="planillagen-cuenta">
             <option value="">Sin cuenta (solo registro)</option>
-            ${(cuentas||[]).map(c => `<option value="${c.id}">${c.nombre}</option>`).join('')}
+            ${(cuentas||[]).map(c => `<option value="${c.id}">${escHtml(c.nombre)}</option>`).join('')}
           </select>
         </div>
+        ${htmlMetodoPago('planillagen', metodos || [], { titulo: '¿Cómo se les paga? (para todos)' })}
       </div>
       <button class="btn btn-primary" id="btn-generar-planilla">Generar tabla</button>
     </div>
@@ -6209,6 +6491,10 @@ async function pintarPlanillaParaFirmar(){
   document.getElementById('planillagen-frecuencia').addEventListener('change', (e)=>{
     document.getElementById('planillagen-quincena-wrap').classList.toggle('oculto', e.target.value !== 'quincenal');
   });
+  PLANILLA_GEN.mp = activarMetodoPago('planillagen', metodos || [], { cuentas: cuentas || [], selectCuenta: document.getElementById('planillagen-cuenta'),
+    alCambiar: ()=>{ if(document.getElementById('filas-planilla-preview')) generarTablaPlanilla(); } });
+  // con un número por persona, el número general no hace falta
+  document.getElementById('planillagen-ref-wrap')?.remove();
   document.getElementById('btn-generar-planilla').addEventListener('click', generarTablaPlanilla);
 }
 
@@ -6220,8 +6506,11 @@ async function generarTablaPlanilla(){
   if(!mes){ mostrarToast('Elige un mes.'); return; }
   const periodo = frecuencia === 'quincenal' ? `${mes}-${quincena}` : mes;
   const { data: empleadosData, error } = await sb.from('empleados').select('*').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).order('nombre');
-  const empleadosLista = empleadosData || [];
-  if(error || !empleadosLista.length){ mostrarToast('No hay empleados activos.'); return; }
+  const empleadosLista = (empleadosData || []).filter(e => e.en_planilla !== false);
+  if(error || !empleadosLista.length){ mostrarToast('No hay empleados activos en planilla.'); return; }
+  const mpGen = PLANILLA_GEN.mp ? PLANILLA_GEN.mp.leer() : { nombre:'' };
+  const pideNumero = metodoPideNumero(mpGen.nombre);
+  const etiquetaNumero = /cheque/i.test(mpGen.nombre) ? 'No. de cheque' : 'No. de transferencia';
 
   const resultado = document.getElementById('planillagen-resultado');
   const diasSugeridos = frecuencia === 'quincenal' ? 15 : 30;
@@ -6230,7 +6519,7 @@ async function generarTablaPlanilla(){
       <h3>Vista previa — ${periodo}</h3>
       <div class="desc" style="margin:-8px 0 14px; font-size:12.5px;">Ajusta días, concepto o monto de cada empleado si hace falta antes de imprimir.</div>
       <table class="tabla">
-        <thead><tr><th>Empleado</th><th>Días</th><th>Concepto</th><th class="num">Monto</th></tr></thead>
+        <thead><tr><th>Empleado</th><th>Días</th><th>Concepto</th><th class="num">Monto</th>${pideNumero ? `<th>${etiquetaNumero}</th>` : ''}</tr></thead>
         <tbody id="filas-planilla-preview">
           ${empleadosLista.map(e => {
             const montoSugerido = frecuencia === 'quincenal' ? Math.round((e.salario_mensual / 2) * 100) / 100 : e.salario_mensual;
@@ -6239,6 +6528,7 @@ async function generarTablaPlanilla(){
               <td><input type="number" min="0" max="31" value="${diasSugeridos}" class="input-dias" style="width:64px; padding:6px 8px; border:2px solid var(--line); border-radius:8px; font-family:var(--font-sans);"></td>
               <td><input type="text" value="${concepto}" class="input-concepto" style="width:100%; padding:6px 8px; border:2px solid var(--line); border-radius:8px; font-family:var(--font-sans);"></td>
               <td class="num"><input type="number" step="0.01" value="${montoSugerido}" class="input-monto" style="width:120px; padding:6px 8px; border:2px solid var(--line); border-radius:8px; text-align:right; font-family:var(--font-sans);"></td>
+              ${pideNumero ? `<td><input type="text" class="input-ref" placeholder="${/cheque/i.test(mpGen.nombre) ? 'Ej. 004512' : 'Ej. 88213456'}" style="width:130px; padding:6px 8px; border:2px solid var(--line); border-radius:8px; font-family:var(--font-sans);"></td>` : ''}
             </tr>`;
           }).join('')}
         </tbody>
@@ -6260,6 +6550,7 @@ function leerFilasPlanillaPreview(){
     dias: Number(tr.querySelector('.input-dias').value) || 0,
     concepto: tr.querySelector('.input-concepto').value || 'Salario',
     monto: Number(tr.querySelector('.input-monto').value) || 0,
+    ref: tr.querySelector('.input-ref') ? tr.querySelector('.input-ref').value.trim() : '',
   }));
 }
 
@@ -6277,12 +6568,15 @@ async function imprimirPlanillaGeneral(periodo, frecuencia, registrar){
     for(const f of filas){
       const { data: existente } = await sb.from('pagos_planilla').select('id').eq('empresa_id', ESTADO.empresaActual).eq('empleado_id', f.empleado_id).eq('tipo', tipoPago).eq('periodo', periodo).limit(1);
       if(existente && existente.length){ omitidos++; continue; }
-      const { error } = await sb.from('pagos_planilla').insert({
+      const mpG = PLANILLA_GEN.mp ? PLANILLA_GEN.mp.leer() : { metodoId:null, nombre:'' };
+      const textoPago = mpG.nombre ? ` · ${mpG.nombre}${f.ref ? ' No. ' + f.ref : ''}` : '';
+      const { error } = await guardarTolerante(p => sb.from('pagos_planilla').insert(p), {
         empleado_id: f.empleado_id, tipo: tipoPago, periodo, monto: f.monto,
-        fecha_pago: new Date().toISOString().slice(0, 10), cuenta_id: cuentaId,
-        notas: `${f.concepto} — ${f.dias} días`, creado_por: ESTADO.usuario.id,
+        fecha_pago: hoyLocal(), cuenta_id: cuentaId,
+        metodo_pago_id: mpG.metodoId || null, referencia: f.ref || null,
+        notas: `${f.concepto} — ${f.dias} días${textoPago}`, creado_por: ESTADO.usuario.id,
         empresa_id: ESTADO.empresaActual,
-      });
+      }, ['metodo_pago_id', 'referencia']);
       if(!error) creados++;
     }
     btn.disabled = false; btn.textContent = textoOriginal;
@@ -6306,6 +6600,7 @@ async function imprimirPlanillaGeneral(periodo, frecuencia, registrar){
           <td style="font-weight:800; border-bottom:2px solid #333; padding:6px 4px;">Días</td>
           <td style="font-weight:800; border-bottom:2px solid #333; padding:6px 4px;">Concepto</td>
           <td style="font-weight:800; border-bottom:2px solid #333; padding:6px 4px;">Monto</td>
+          ${filas.some(f => f.ref) ? '<td style="font-weight:800; border-bottom:2px solid #333; padding:6px 4px;">No. cheque / transf.</td>' : ''}
           <td style="font-weight:800; border-bottom:2px solid #333; padding:6px 4px; width:170px;">Firma de recibido</td>
         </tr>
       </thead>
@@ -6315,6 +6610,7 @@ async function imprimirPlanillaGeneral(periodo, frecuencia, registrar){
           <td style="padding:12px 4px; border-bottom:1px solid #ccc;">${f.dias}</td>
           <td style="padding:12px 4px; border-bottom:1px solid #ccc;">${f.concepto}</td>
           <td style="padding:12px 4px; border-bottom:1px solid #ccc;">${fmtMoney(f.monto)}</td>
+          ${filas.some(x => x.ref) ? `<td style="padding:12px 4px; border-bottom:1px solid #ccc;">${escHtml(f.ref || '')}</td>` : ''}
           <td style="padding:12px 4px; border-bottom:1px solid #333;">&nbsp;</td>
         </tr>`).join('')}
       </tbody>
@@ -6324,19 +6620,22 @@ async function imprimirPlanillaGeneral(periodo, frecuencia, registrar){
 }
 
 async function abrirFormPagoPlanilla(opts = {}){
-  const [empleados, cuentas] = await Promise.all([
+  const [empleados, cuentas, metodosRes] = await Promise.all([
     sb.from('empleados').select('*').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).order('nombre'),
-    sb.from('cuentas').select('id, nombre').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).order('nombre'),
+    sb.from('cuentas').select('id, nombre, tipo').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).order('nombre'),
+    sb.from('metodos_pago').select('id, nombre').eq('empresa_id', ESTADO.empresaActual).order('nombre'),
   ]);
+  const metodosPlanilla = metodosRes.data || [];
   const listaEmpleados = empleados.data || [];
   abrirModal(`
-    <h3>Registrar pago de planilla</h3>
+    <h3>Pagar a un empleado</h3>
     <form id="form-pago-planilla">
       <div class="grid-form" style="grid-template-columns:1fr 1fr;">
         <div class="campo-inline">
           <label>Empleado</label>
           <select name="empleado_id" id="planilla-empleado" required>
-            ${listaEmpleados.map(e => `<option value="${e.id}">${e.nombre}</option>`).join('')}
+            ${listaEmpleados.filter(e => e.en_planilla !== false).length ? `<optgroup label="En planilla">${listaEmpleados.filter(e => e.en_planilla !== false).map(e => `<option value="${e.id}">${escHtml(e.nombre)}</option>`).join('')}</optgroup>` : ''}
+            ${listaEmpleados.filter(e => e.en_planilla === false).length ? `<optgroup label="Fuera de planilla">${listaEmpleados.filter(e => e.en_planilla === false).map(e => `<option value="${e.id}">${escHtml(e.nombre)}</option>`).join('')}</optgroup>` : ''}
           </select>
         </div>
         <div class="campo-inline">
@@ -6368,11 +6667,12 @@ async function abrirFormPagoPlanilla(opts = {}){
         </div>
         <div class="campo-inline"><label>Monto</label><input name="monto" id="planilla-monto" type="number" step="0.01" min="0.01" required></div>
         <div class="campo-inline"><label>Fecha de pago</label><input name="fecha_pago" type="date" value="${hoyLocal()}" required></div>
+        ${htmlMetodoPago('planilla', metodosPlanilla)}
         <div class="campo-inline">
-          <label>Pagar desde (opcional)</label>
-          <select name="cuenta_id">
+          <label>¿De qué caja o banco sale?</label>
+          <select name="cuenta_id" id="planilla-cuenta">
             <option value="">Sin cuenta (solo registro)</option>
-            ${(cuentas.data||[]).map(c => `<option value="${c.id}">${c.nombre}</option>`).join('')}
+            ${(cuentas.data||[]).map(c => `<option value="${c.id}">${escHtml(c.nombre)}</option>`).join('')}
           </select>
         </div>
       </div>
@@ -6479,6 +6779,7 @@ async function abrirFormPagoPlanilla(opts = {}){
   actualizarSugerencia();
   verificarConDemora();
 
+  const mpPlanilla = activarMetodoPago('planilla', metodosPlanilla, { cuentas: cuentas.data || [], selectCuenta: document.getElementById('planilla-cuenta') });
   document.getElementById('btn-cancelar-pago-planilla').addEventListener('click', cerrarModal);
   document.getElementById('form-pago-planilla').addEventListener('submit', async (ev)=>{
     ev.preventDefault();
@@ -6493,9 +6794,11 @@ async function abrirFormPagoPlanilla(opts = {}){
       creado_por: ESTADO.usuario.id,
       empresa_id: ESTADO.empresaActual,
     };
+    const mp = mpPlanilla.leer();
+    if(mp.metodoId){ payload.metodo_pago_id = mp.metodoId; payload.referencia = mp.ref || null; payload.notas = mp.texto; }
     if(!payload.periodo){ mostrarToast('Indica el mes o el periodo/descripción.'); return; }
     const desbloquear = bloquearEnvio(ev.target, 'Registrando…');
-    const { error } = await sb.from('pagos_planilla').insert(payload);
+    const { error } = await guardarTolerante(p => sb.from('pagos_planilla').insert(p), payload, ['metodo_pago_id', 'referencia']);
     if(error){ desbloquear(); mostrarToast('No se pudo registrar el pago.'); console.error(error); return; }
     registrarAuditoria('pagos_planilla', null, 'crear', `${payload.tipo} — ${fmtMoney(payload.monto)}`);
     cerrarModal();
