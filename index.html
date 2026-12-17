@@ -873,11 +873,51 @@
   .dos > div{background:var(--paper); border-radius:var(--radius-sm); padding:12px 14px; min-width:0;}
   .dos span{display:block; font-size:13.5px; font-weight:700; color:var(--ink-soft);} .dos b{font-size:clamp(16px, 4.6vw, 20px);}
   .dos + .linea{border-top:none;}
+  #menu-mas{width:100%; border:none; background:transparent; font-family:var(--font-sans); text-align:left; margin-top:12px;}
+  #menu-mas::after{content:''; width:8px; height:8px; margin:-4px 4px 0 auto; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); transition:transform 160ms var(--ease-out);}
+  #menu-mas[aria-expanded=true]::after{transform:translateY(4px) rotate(225deg);}
+  body.sencillo .menu-seccion{font-size:12px; letter-spacing:.02em; text-transform:none; color:var(--ink-soft);}
+  .semana-dias{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:6px;}
+  .semana-dias button{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; min-height:84px; padding:9px 2px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--paper); color:var(--ink); font-family:var(--font-sans); font-size:13px; font-weight:700; transition:transform 140ms var(--ease-out);}
+  .semana-dias button:active{transform:scale(.97);}
+  .semana-dias b{font-size:18px; line-height:1.1;}
+  .semana-dias i{width:22px; height:22px; border-radius:50%; border:2px dashed var(--ink-faint); display:flex; align-items:center; justify-content:center;}
+  .semana-dias .si i{border:none; background:color-mix(in srgb, #34B76A 20%, var(--paper-raised)); color:var(--bien);}
+  .semana-dias .hoy{border:2px solid var(--accent-tx);}
+  .panel.semana h3 span{font-size:14px; font-weight:700; color:var(--ink-soft);}
+  .dia{border-top:1px solid var(--line);} .dia:first-child{border-top:none;}
+  .dia > summary{display:flex; align-items:center; gap:12px; min-height:56px; padding:8px 2px; cursor:pointer; list-style:none; font-size:15.5px;}
+  .dia > summary::-webkit-details-marker{display:none;}
+  .dia > summary::before{content:''; flex:none; width:8px; height:8px; margin:0 4px; border-right:2px solid var(--ink-soft); border-bottom:2px solid var(--ink-soft); transform:rotate(-45deg); transition:transform 160ms var(--ease-out);}
+  .dia[open] > summary::before{transform:rotate(45deg);}
+  .dia > summary b{flex:1; min-width:0;}
+  .dia > div{padding-bottom:10px;} .dia.mes > div{padding-left:10px;}
+  .dia.mes > summary{font-size:17px;}
+  .dia-sumas{display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0 14px; font-size:14.5px; font-weight:800;} .dia-sumas i{font-style:normal;}
+  .linea-abre{display:flex; align-items:center; gap:12px; flex:1; min-width:0; min-height:44px; padding:0; border:none; background:transparent; color:inherit; font:inherit; text-align:left;}
+  .linea-abre .mono{font-weight:800; white-space:nowrap;}
+  .libro-barra{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:14px;}
+  .libro-mes{display:flex; align-items:center; gap:4px;} .libro-mes b{min-width:150px; text-align:center; font-size:17px;} .libro-mes .btn-icono{border:1px solid var(--line); background:var(--paper-raised); color:var(--ink);} .libro-mes .btn-icono:disabled{opacity:.35;}
+  .libro-barra .pagos-dia{margin:0;} .libro-barra .btn-primary{margin-left:auto;}
+  .tres{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-bottom:14px;}
+  .tres > div{background:var(--paper); border-radius:var(--radius-sm); padding:12px 14px; min-width:0;}
+  .tres span{display:block; font-size:13.5px; font-weight:700; color:var(--ink-soft);} .tres b{font-size:clamp(15px, 4vw, 20px); overflow-wrap:anywhere;}
+  .sin-datos{display:flex; flex-direction:column; align-items:center; gap:12px; padding:22px 10px; text-align:center; font-weight:700;}
+  .barra-fila small{display:block; font-size:12.5px; font-weight:600; color:var(--ink-soft);}
+  .reporte-fechas{display:flex; flex-wrap:wrap; gap:12px; margin:0 0 14px;}
+  .al-dia{display:flex; align-items:center; gap:12px; min-height:52px; padding:8px 0; border-top:1px solid var(--line); font-weight:700;} .al-dia input{width:22px; height:22px; flex:none;} .al-dia span{flex:1; min-width:0; line-height:1.3;} .al-dia small{display:block; color:var(--ink-soft); font-size:13.5px;}
+  @media (max-width:560px){ .tres{grid-template-columns:repeat(2, minmax(0,1fr));} .tres > :last-child{grid-column:1/-1;} .libro-mes{width:100%;} .libro-mes b{flex:1;} .libro-barra .btn-primary{margin-left:0; width:100%;} }
+  @media (max-width:900px){ body.sencillo #menu-nav .en-barra{display:none;} }
+  @media (min-width:901px) and (max-width:1180px){ nav.menu .item{font-size:14px; padding-left:10px; padding-right:6px; gap:9px; white-space:nowrap;} }
+  @media (max-width:560px){ #tabla-recibos .btn-icono{display:none;} }
+  @media (max-width:620px){ #main .barra-fila{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 12px; align-items:end;} #main .barra-fila .nombre-cat, #main .barra-fila .monto-cat{width:auto; font-size:15px;} #main .barra-fila .pista{grid-column:1/-1; grid-row:2; width:100%;} #main #anotar-monto{font-size:32px !important;} }
+  @media (max-width:420px){ .dia-sumas{flex-direction:column; align-items:flex-end;} .panel .linea-ico{width:34px; height:34px;} }
   .inicio-cal summary{font-weight:800; font-size:16px; cursor:pointer; min-height:28px;} .inicio-cal[open] summary{margin-bottom:14px;}
 
   /* ---------- Gastos, empleados y cierre a la vista ---------- */
   .aviso-ir{display:flex; align-items:center; gap:12px; width:100%; min-height:56px; margin:12px 0 0; padding:10px 16px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--paper); color:var(--ink); text-align:left; font-family:var(--font-sans); font-size:15px; transition:transform 140ms var(--ease-out);}
   .aviso-ir:active{transform:scale(.98);}
+  .aviso-ir[data-ir-pagos], .aviso-ir[data-ir-ventas]{margin:0 0 12px;}
   .aviso-ir > span{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.3;} .aviso-ir > span span{font-size:13.5px; font-weight:600; color:var(--ink-soft);}
   .aviso-ir i{font-style:normal; font-weight:800; color:var(--accent-tx);}
   .anotar-datos{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); margin-top:14px;}
@@ -961,6 +1001,7 @@
   .pagos-caja{border:none; background:none; padding:2px 0; min-height:24px; color:var(--accent-tx); font-weight:700; font-size:13.5px; text-align:left;} .pagos-caja:disabled{color:var(--ink-soft); cursor:default;}
   .opciones-grandes{display:grid; gap:10px;} .opciones-grandes button, .sugeridos button{display:flex; align-items:center; gap:10px; min-height:54px; padding:10px 16px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--paper); color:var(--ink); font-weight:800; font-size:16px;}
   .opciones-grandes button[aria-pressed=true]{border-color:var(--accent-tx); background:var(--accent-soft);}
+  .con-detalle button{text-align:left; padding:12px 16px;} .con-detalle span{display:flex; flex-direction:column; line-height:1.3;} .con-detalle small{font-size:13.5px; font-weight:600; color:var(--ink-soft);}
   .sugeridos{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;} .sugeridos button{min-height:44px; font-size:14px; font-weight:700; padding:6px 12px;}
   .pie-botones{display:flex; flex-wrap:wrap; gap:10px;}
 
@@ -1315,6 +1356,8 @@ const TRAZOS = {
   tarjeta:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
   carrito:'<circle cx="9" cy="20" r="1.300"/><circle cx="18" cy="20" r="1.300"/><path d="M2 3h3l2.500 12h11l2-8H6"/>',
   fiesta:'<path d="M8 2v4M16 2v4M3 9h18"/><rect x="3" y="4" width="18" height="17" rx="2"/><path d="m12 12 .9 1.900 2.100.3-1.500 1.400.4 2.100-1.900-1-1.900 1 .4-2.100L9 14.200l2.100-.3z"/>',
+  reloj:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
+  izquierda:'<path d="m15 5-7 7 7 7"/>', derecha:'<path d="m9 5 7 7-7 7"/>',
   persona:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6.500 8-6.500s8 2.500 8 6.500"/>',
   personas:'<circle cx="9" cy="8" r="3.300"/><path d="M2.500 20c0-3.600 3-6 6.500-6s6.500 2.400 6.500 6M16 5.200a3.200 3.200 0 0 1 0 5.800M17.500 14.300c2.400.6 4 2.700 4 5.700"/>',
   cubiertos:'<path d="M7 3v7a2.500 2.500 0 0 1-5 0V3M4.500 12.500V21M4.500 3v6M17 3c-2.500 1-3.500 4-3.500 7v3H17M17 3v18"/>',
@@ -1422,19 +1465,19 @@ function cerrarModal(){
   const o = document.getElementById('modal-overlay');
   if(o) o.remove();
 }
-function preguntar(texto, { si = 'Sí', no = 'Cancelar', detalle = '' } = {}){
+function preguntar(texto, { si = 'Sí', no = 'Cancelar', detalle = '', mejorNo = false } = {}){
   return new Promise(listo => {
     const antes = document.activeElement;
     const caja = document.createElement('div');
     caja.className = 'modal-overlay pregunta';
     caja.innerHTML = `<div class="modal-box" role="alertdialog" aria-modal="true"><h3>${escHtml(texto)}</h3>${detalle ? `<p class="pregunta-detalle">${escHtml(detalle)}</p>` : ''}
-      <div class="modal-acciones"><button type="button" class="btn btn-ghost" data-r="no">${escHtml(no)}</button><button type="button" class="btn btn-primary" data-r="si">${escHtml(si)}</button></div></div>`;
+      <div class="modal-acciones"><button type="button" class="btn ${mejorNo ? 'btn-primary' : 'btn-ghost'}" data-r="no">${escHtml(no)}</button><button type="button" class="btn ${mejorNo ? 'btn-ghost' : 'btn-primary'}" data-r="si">${escHtml(si)}</button></div></div>`;
     const cerrar = r => { document.removeEventListener('keydown', tecla, true); caja.remove(); if(antes && antes.focus) antes.focus({ preventScroll: true }); listo(r); };
     const tecla = e => { if(e.key === 'Escape'){ e.stopPropagation(); cerrar(false); } };
     document.addEventListener('keydown', tecla, true);
     caja.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if(b) cerrar(b.dataset.r === 'si'); });
     document.body.appendChild(caja);
-    caja.querySelector('[data-r="si"]').focus({ preventScroll: true });
+    caja.querySelector(mejorNo ? '[data-r="no"]' : '[data-r="si"]').focus({ preventScroll: true });
   });
 }
 
@@ -1510,7 +1553,7 @@ async function abrirHistorialCambios(tabla, registroId, titulo){
         <thead><tr><th>Fecha</th><th>Antes</th><th>Después</th><th>Quién</th></tr></thead>
         <tbody>
           ${data.map(h => `<tr>
-            <td>${fmtFecha(h.creado_en.slice(0,10))}</td>
+            <td>${fmtFecha(fechaLocal(new Date(h.creado_en)))}</td>
             <td class="num">${fmtMoney(h.valor_anterior)}</td>
             <td class="num">${fmtMoney(h.valor_nuevo)}</td>
             <td>${nombresPorId[h.usuario_id] || '—'}</td>
@@ -1671,8 +1714,8 @@ document.addEventListener('click', ()=>{
 });
 
 async function cargarNotificaciones(){
-  const hoy = new Date().toISOString().slice(0, 10);
-  const inicioMes = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().slice(0, 10);
+  const hoy = hoyLocal();
+  const inicioMes = fechaLocal(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const verCxp = tienePermiso('cuentas_por_pagar', 'puede_ver');
   const verCxc = tienePermiso('cuentas_por_cobrar', 'puede_ver');
   const verGastosRec = tienePermiso('gastos_recurrentes', 'puede_ver');
@@ -2021,12 +2064,12 @@ function pintarShell(){
   const visibles = MODULOS.filter(puedeVerModulo);
   const itemHtml = m => `<a href="#/${RUTAS[m.id]}" class="item" data-modulo="${m.id}">${m.icon()} ${nombreModulo(m)}</a>`;
   if(esSencillo()){
-    const principales = SENCILLO_PRINCIPAL.map(id => visibles.find(m => m.id === id)).filter(Boolean);
-    const resto = visibles.filter(m => !SENCILLO_PRINCIPAL.includes(m.id));
-    nav.innerHTML = principales.map(itemHtml).join('') + (resto.length
-      ? `<a href="#" class="item" id="menu-mas">${icoGrid()} Más opciones ▾</a><div id="menu-mas-lista" class="oculto">${resto.map(itemHtml).join('')}</div>` : '');
+    const grupo = ([titulo, ids]) => { const l = ids.map(id => visibles.find(m => m.id === id)).filter(Boolean); return l.length ? `<div class="menu-seccion">${titulo}</div>${l.map(itemHtml).join('')}` : ''; };
+    const resto = MENU_MAS.map(grupo).join('');
+    nav.innerHTML = MENU_DIARIO.map(grupo).join('') + (resto
+      ? `<button type="button" class="item" id="menu-mas" aria-expanded="false" aria-controls="menu-mas-lista">${ico('puntos', 16)} Más opciones</button><div id="menu-mas-lista" class="oculto">${resto}</div>` : '');
     const mas = document.getElementById('menu-mas');
-    if(mas) mas.addEventListener('click', (e)=>{ e.preventDefault(); document.getElementById('menu-mas-lista').classList.toggle('oculto'); });
+    if(mas) mas.addEventListener('click', ()=> abrirMenuMas(document.getElementById('menu-mas-lista').classList.contains('oculto')));
   } else {
     let seccionActual;
     nav.innerHTML = visibles.map(m => {
@@ -2052,17 +2095,22 @@ function pintarShell(){
     new Intl.DateTimeFormat('es-GT', {weekday:'long', day:'2-digit', month:'long', year:'numeric'}).format(new Date());
 }
 
+function abrirMenuMas(abrir){
+  const lista = document.getElementById('menu-mas-lista'), mas = document.getElementById('menu-mas');
+  if(lista) lista.classList.toggle('oculto', !abrir);
+  if(mas) mas.setAttribute('aria-expanded', String(!!abrir));
+}
 function pintarBarraMovil(visibles){
   const barra = document.getElementById('barra-movil');
   const quiere = ['dashboard','pagos_dia','anotar','nomina','cierres','caja_chica','recibos','cuentas_por_pagar','reportes'];
   const cortos = { dashboard:'Inicio', pagos_dia:'Pagos', nomina:'Empleados', cierres:'Ventas', caja_chica:'Caja chica', recibos:'Recibos', cuentas_por_pagar:'Facturas' };
   const items = quiere.map(id => visibles.find(m => m.id === id)).filter(Boolean).slice(0, 4);
+  document.querySelectorAll('#menu-nav [data-modulo]').forEach(a => a.classList.toggle('en-barra', items.some(m => m.id === a.dataset.modulo)));
   barra.innerHTML = items.map(m => `<button type="button" data-modulo="${m.id}">${m.icon()}<span>${cortos[m.id] || nombreModulo(m)}</span></button>`).join('')
     + `<button type="button" data-mas>${ico('puntos')}<span>Más</span></button>`;
   barra.querySelectorAll('[data-modulo]').forEach(b => b.addEventListener('click', ()=> irA(b.dataset.modulo)));
   barra.querySelector('[data-mas]').addEventListener('click', ()=>{
-    const lista = document.getElementById('menu-mas-lista');
-    if(lista) lista.classList.remove('oculto');
+    abrirMenuMas(true);
     abrirMenuMovil();
   });
 }
@@ -2135,7 +2183,7 @@ function guardarPantalla(){
     u: ESTADO.usuario.id, e: ESTADO.empresaActual, d: hoyLocal(), ruta: RUTA.actual, y: Math.round(window.scrollY),
     anotar: ESTADO.vistaActual === 'anotar' ? { tipo, rubroId, monto, metodoId, cuentaId, fecha, ref, nota: nota ? nota.value : '' } : null,
     planilla: PLANILLA.empresa === ESTADO.empresaActual ? PLANILLA : null,
-    filtros: { cxp: filtroCxp, cxc: filtroCxc, recibos: filtroRecibosTipo, limite: limiteRecibos, gasto: filtroTipoGastoRec, reportes: filtroReportes, desde: reportesDesde, hasta: reportesHasta },
+    filtros: { cxp: filtroCxp, cxc: filtroCxc, recibos: filtroRecibosTipo, mes: LIBRO.mes, gasto: filtroTipoGastoRec, reportes: filtroReportes, desde: reportesDesde, hasta: reportesHasta },
   })); }catch(e){}
 }
 function recuperarPantalla(){
@@ -2144,7 +2192,7 @@ function recuperarPantalla(){
   if(!g || g.u !== ESTADO.usuario.id || g.e !== ESTADO.empresaActual || g.d !== hoyLocal()) return;
   if(g.planilla) Object.assign(PLANILLA, g.planilla);
   const f = g.filtros || {};
-  filtroCxp = f.cxp || filtroCxp; filtroCxc = f.cxc || filtroCxc; filtroRecibosTipo = f.recibos || filtroRecibosTipo; limiteRecibos = f.limite || limiteRecibos;
+  filtroCxp = f.cxp || filtroCxp; filtroCxc = f.cxc || filtroCxc; filtroRecibosTipo = f.recibos || filtroRecibosTipo; LIBRO.mes = f.mes || LIBRO.mes;
   filtroTipoGastoRec = f.gasto || ''; filtroReportes = f.reportes || filtroReportes; reportesDesde = f.desde || null; reportesHasta = f.hasta || null;
   if(g.ruta !== location.hash) return;
   ANOTAR.recuperar = g.anotar;
@@ -2176,7 +2224,7 @@ function irA(moduloId){
   cerrarMenuMovil();
   const itemActivo = document.querySelector(`#menu-nav .item[data-modulo="${marcado}"]`);
   const listaMas = document.getElementById('menu-mas-lista');
-  if(itemActivo && listaMas && listaMas.contains(itemActivo)) listaMas.classList.remove('oculto');
+  if(itemActivo && listaMas && listaMas.contains(itemActivo)) abrirMenuMas(true);
   if(moduloId === 'conciliacion') abrirConciliacion(cuentaConciliandoActual); else obtenerRender(moduloId)();
 }
 
@@ -2351,19 +2399,98 @@ document.addEventListener('click', (e)=>{
 
 function esSencillo(){ return !!(ESTADO.usuario && ESTADO.usuario.modo_sencillo); }
 
-function hoyLocal(){
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function fechaLocal(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function hoyLocal(){ return fechaLocal(new Date()); }
+function sumarDiasLocal(dias){ const d = new Date(); d.setDate(d.getDate() + dias); return fechaLocal(d); }
+function mayuscula(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function nombreDia(f, opciones = { weekday:'long', day:'numeric', month:'long' }){ return new Intl.DateTimeFormat('es-GT', opciones).format(new Date(f + 'T12:00:00')).replace(',', ''); }
+function nombreMes(m){ return mayuscula(new Intl.DateTimeFormat('es-GT', { month:'long', year:'numeric' }).format(new Date(m + '-01T12:00:00'))); }
+function diaCorto(f){
+  const d = -diasEntre(f);
+  return d === 0 ? 'hoy' : d === 1 ? 'ayer' : d > 1 && d < 7 ? 'el ' + nombreDia(f, { weekday:'long', day:'numeric' }) : 'el ' + nombreDia(f, { day:'numeric', month:'long' });
 }
-function sumarDiasLocal(dias){
-  const d = new Date(); d.setDate(d.getDate() + dias);
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function textoGuardar(f){ return f && f !== hoyLocal() ? `Guardar para ${diaCorto(f)}` : 'Guardar'; }
+const DIA = { f:null, hoy:null };
+function diaElegido(){ if(DIA.hoy !== hoyLocal()){ DIA.hoy = hoyLocal(); DIA.f = DIA.hoy; } return DIA.f; }
+function elegirDia(f){ DIA.hoy = hoyLocal(); DIA.f = f || DIA.hoy; }
+
+async function traerTodo(consulta){
+  const filas = [];
+  for(let i = 0; ; i += 1000){
+    const { data, error } = await consulta().range(i, i + 999);
+    if(error) return { data: filas, error };
+    filas.push(...data);
+    if(data.length < 1000) return { data: filas };
+  }
+}
+async function movimientosDe(desde, hasta, empresa = ESTADO.empresaActual){
+  const de = (tabla, campos, dia) => traerTodo(() => sb.from(tabla).select(campos).eq('empresa_id', empresa).gte(dia, desde).lte(dia, hasta).order('id'));
+  const [recibos, sueldos, pagos, cobros] = await Promise.all([
+    de('recibos', '*, categorias_gasto(nombre), cuentas(nombre), metodos_pago(nombre)', 'fecha'),
+    tienePermiso('nomina', 'puede_ver') ? de('pagos_planilla', 'id, monto, tipo, fecha_pago, creado_en, empleados(nombre)', 'fecha_pago') : { data: [] },
+    de('pagos_realizados', 'id, monto, fecha_pago, creado_en, cuentas_por_pagar(proveedores(nombre), categorias_gasto(nombre))', 'fecha_pago'),
+    de('cobros_recibidos', 'id, monto, fecha_cobro, creado_en, cuentas_por_cobrar(clientes_credito(nombre))', 'fecha_cobro'),
+  ]);
+  const error = [recibos, sueldos, pagos, cobros].map(r => r.error).find(Boolean);
+  if(error) throw error;
+  const n = x => (x && x.nombre) || '';
+  return [
+    ...recibos.data.map(r => ({ origen:'recibo', id:r.id, fecha:r.fecha, creado:r.creado_en, tipo:r.tipo, monto:Number(r.monto), categoria: n(r.categorias_gasto) || 'Sin categoría', detalle: r.descripcion || n(r.categorias_gasto) || 'Sin nota', caja: n(r.cuentas), proveedorId: r.proveedor_id || null, fila:r })),
+    ...sueldos.data.map(p => ({ origen:'sueldo', id:p.id, fecha:p.fecha_pago, creado:p.creado_en, tipo:'egreso', monto:Number(p.monto), categoria:'Sueldos', detalle:`${n(p.empleados) || 'Empleado'} · ${TIPOS_PLANILLA_TXT[p.tipo] || p.tipo}` })),
+    ...pagos.data.map(p => ({ origen:'factura', id:p.id, fecha:p.fecha_pago, creado:p.creado_en, tipo:'egreso', monto:Number(p.monto), categoria: n(p.cuentas_por_pagar && p.cuentas_por_pagar.categorias_gasto) || 'Sin categoría', detalle: n(p.cuentas_por_pagar && p.cuentas_por_pagar.proveedores) || 'Proveedor', persona: n(p.cuentas_por_pagar && p.cuentas_por_pagar.proveedores) })),
+    ...cobros.data.map(c => ({ origen:'cobro', id:c.id, fecha:c.fecha_cobro, creado:c.creado_en, tipo:'ingreso', monto:Number(c.monto), categoria:'Cobro a clientes', detalle: n(c.cuentas_por_cobrar && c.cuentas_por_cobrar.clientes_credito) || 'Cliente' })),
+  ].sort((a, b) => a.fecha === b.fecha ? String(b.creado || '').localeCompare(String(a.creado || '')) : a.fecha < b.fecha ? 1 : -1);
+}
+function sumaDe(movs, tipo){ return movs.reduce((a, m) => a + (m.tipo === tipo ? m.monto : 0), 0); }
+async function ultimoDiaAnotado(){
+  const emp = ESTADO.empresaActual;
+  const [r, p] = await Promise.all([
+    sb.from('recibos').select('fecha').eq('empresa_id', emp).order('fecha', { ascending:false }).limit(1),
+    tienePermiso('nomina', 'puede_ver') ? sb.from('pagos_planilla').select('fecha_pago').eq('empresa_id', emp).order('fecha_pago', { ascending:false }).limit(1) : { data: [] },
+  ]);
+  return [((r.data || [])[0] || {}).fecha, ((p.data || [])[0] || {}).fecha_pago].filter(Boolean).sort().pop() || null;
+}
+
+function pintarDias(cont, movs, { abiertos = new Set(), editar = false, todos = false, soltarMes = null } = {}){
+  const juntar = (lista, llave) => { const g = new Map(); lista.forEach(m => { const k = llave(m); if(!g.has(k)) g.set(k, []); g.get(k).push(m); }); return [...g]; };
+  const sumas = l => { const e = sumaDe(l, 'ingreso'), s = sumaDe(l, 'egreso'); return `<span class="dia-sumas mono">${e ? `<i class="bien">+${fmtMoney(e)}</i>` : ''}${s ? `<i>−${fmtMoney(s)}</i>` : ''}</span>`; };
+  const linea = m => `<div class="linea"><button type="button" class="linea-abre" data-mov="${m.origen}:${m.id}"><span class="linea-ico">${ico(m.origen === 'sueldo' ? 'personas' : m.tipo === 'ingreso' ? 'entra' : 'sale')}</span>
+      <span class="linea-txt"><b>${escHtml(m.detalle)}</b><span>${escHtml([m.categoria, m.caja].filter(Boolean).join(' · '))}</span></span><span class="mono ${m.tipo === 'ingreso' ? 'bien' : ''}">${fmtMoney(m.monto)}</span></button>
+      ${editar && m.origen === 'recibo' ? `<button type="button" class="btn-icono" data-editar-mov="${m.id}" aria-label="Editar ${escHtml(m.detalle)}">${ico('lapiz', 18)}</button>` : ''}</div>`;
+  const dias = (caja, lista, abrirPrimeros) => {
+    const grupos = juntar(lista, m => m.fecha);
+    caja.innerHTML = grupos.map(([f, l], i) => `<details class="dia" data-f="${f}" ${todos || abiertos.has(f) || (!abiertos.size && i < abrirPrimeros) ? 'open' : ''}><summary><b>${mayuscula(nombreDia(f, { weekday:'long', day:'numeric' }))}</b>${sumas(l)}</summary><div></div></details>`).join('');
+    const llenar = d => { if(d.open && !d.lastElementChild.childElementCount) d.lastElementChild.innerHTML = grupos.find(g => g[0] === d.dataset.f)[1].map(linea).join(''); };
+    caja.querySelectorAll('details.dia').forEach(d => { llenar(d); d.addEventListener('toggle', ()=>{ llenar(d); if(!todos){ if(d.open) abiertos.add(d.dataset.f); else abiertos.delete(d.dataset.f); } }); });
+  };
+  const meses = juntar(movs, m => m.fecha.slice(0, 7));
+  if(meses.length < 2) dias(cont, movs, 2);
+  else{
+    cont.innerHTML = meses.map(([m, l], i) => `<details class="dia mes" data-mes="${m}" ${todos || i === 0 ? 'open' : ''}><summary><b>${nombreMes(m)}</b>${sumas(l)}</summary><div></div></details>`).join('');
+    cont.querySelectorAll('details.mes').forEach((d, i) => { const llenar = ()=>{ if(d.open && !d.lastElementChild.childElementCount) dias(d.lastElementChild, meses[i][1], 0); }; llenar(); d.addEventListener('toggle', llenar); });
+  }
+  cont.onclick = e => {
+    const lapiz = e.target.closest('[data-editar-mov]'), abre = e.target.closest('[data-mov]');
+    if(lapiz) return abrirFormEditarRecibo(movs.find(m => m.origen === 'recibo' && m.id === lapiz.dataset.editarMov).fila);
+    if(!abre) return;
+    const [origen, id] = abre.dataset.mov.split(':');
+    if(origen === 'recibo') return abrirDetalleRecibo(movs.find(m => m.origen === 'recibo' && m.id === id).fila);
+    if(origen === 'sueldo') subtabNomina = 'pagos';
+    irA({ sueldo:'nomina', factura:'cuentas_por_pagar', cobro:'cuentas_por_cobrar' }[origen]);
+  };
 }
 function escHtml(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-const SENCILLO_PRINCIPAL = ['dashboard','pagos_dia','anotar','nomina','cierres','reportes'];
+const MENU_DIARIO = [
+  ['Cada día', ['dashboard','pagos_dia','anotar','nomina','cierres']],
+  ['Cómo vamos', ['recibos','reportes','calendario']],
+];
+const MENU_MAS = [
+  ['Dinero y deudas', ['cuentas','cuentas_por_pagar','gastos_recurrentes','cuentas_por_cobrar','caja_chica']],
+  ['Listas y ajustes', ['proveedores','usuarios','configuracion']],
+];
 const NOMBRES_SENCILLO = {
   dashboard:'Inicio', pagos_dia:'Pagos del día', anotar:'Anotar', nomina:'Empleados', cuentas_por_pagar:'Facturas por pagar', cuentas_por_cobrar:'Por cobrar',
   cierres:'Ventas del día', caja_chica:'Caja chica', reportes:'Reportes',
@@ -2379,7 +2506,7 @@ function nombreModulo(m){ return (esSencillo() && NOMBRES_SENCILLO[m.id]) || m.n
 /* ---------- Capa del modo sencillo: palabras claras y menos botones en todo el sistema ---------- */
 const PALABRAS_SENCILLO = [
   ['Registrar pago de planilla','Pagar a un empleado'],
-  ['Nueva cuenta por pagar','Nueva factura por pagar'],
+  ['Nueva cuenta por pagar','Nueva factura por pagar'], ['Nueva cuenta por cobrar','Nuevo cobro pendiente'],
   ['Cuentas por Pagar','Facturas por pagar'], ['Cuentas por pagar','Facturas por pagar'], ['cuentas por pagar','facturas por pagar'],
   ['Cuenta por pagar','Factura por pagar'], ['cuenta por pagar','factura por pagar'],
   ['Cuentas por Cobrar','Por cobrar'], ['Cuentas por cobrar','Por cobrar'], ['cuentas por cobrar','cobros pendientes'],
@@ -2403,7 +2530,7 @@ function simplificarTexto(t){
 const AYUDA_SENCILLO = {
   'Cuentas por Pagar':'Las facturas que debes a tus proveedores. Toca "Pagar" cuando las pagues.',
   'Cuentas por Cobrar':'Lo que tus clientes te deben. Toca "Cobrar" cuando te paguen.',
-  'Recibos':'Todo lo que entró y salió. Para anotar algo nuevo usa "Anotar" en el menú.',
+  'Recibos':'Todo lo que entró y salió, también los sueldos.',
   'Cajas y Bancos':'Cuánto dinero hay en cada caja y cada banco.',
   'Proveedores':'La lista de a quiénes les compras.',
   'Reportes':'Cuánto entró, cuánto salió y cómo vas. Puedes imprimirlo.',
@@ -2532,7 +2659,7 @@ async function vistaAnotar(){
   ANOTAR.cuentas = cuentas || [];
   ANOTAR.metodos = metodos || [];
   ANOTAR.metodoId = idEfectivo(metodos);
-  ANOTAR.fecha = hoyLocal();
+  ANOTAR.fecha = diaElegido();
   ANOTAR.cuentaId = cuentaDefecto ? cuentaDefecto.id : '';
   ANOTAR.rubroId = null; ANOTAR.monto = ''; ANOTAR.ref = '';
   const antes = ANOTAR.recuperar; ANOTAR.recuperar = null;
@@ -2648,11 +2775,11 @@ async function pintarAnotar(){
   const main = document.getElementById('main');
   let rubros = await cargarRubros(ANOTAR.tipo);
   try{
-    const { data: rec } = await sb.from('recibos').select('categoria_id').eq('empresa_id', ESTADO.empresaActual).eq('tipo', ANOTAR.tipo).order('creado_en', { ascending:false }).limit(80);
+    const { data: rec } = await sb.from('recibos').select('categoria_id, monto').eq('empresa_id', ESTADO.empresaActual).eq('tipo', ANOTAR.tipo).order('creado_en', { ascending:false }).limit(80);
+    ANOTAR.previos = rec || [];
     const uso = {}; (rec || []).forEach(x => { if(x.categoria_id) uso[x.categoria_id] = (uso[x.categoria_id] || 0) + 1; });
     rubros = rubros.slice().sort((a,b) => (uso[b.id]||0) - (uso[a.id]||0));
   }catch(e){}
-  const { data: hoyRecs } = await sb.from('recibos').select('id, tipo, monto, descripcion').eq('empresa_id', ESTADO.empresaActual).eq('fecha', hoyLocal()).order('creado_en', { ascending:false }).limit(5);
   if(ANOTAR.rubroId && !rubros.some(r => r.id === ANOTAR.rubroId)) ANOTAR.rubroId = null;
   const esIng = ANOTAR.tipo === 'ingreso';
   const teclas = ['1','2','3','4','5','6','7','8','9','.','0','⌫'];
@@ -2662,7 +2789,6 @@ async function pintarAnotar(){
         <button type="button" class="anotar-btn-tipo ${!esIng?'activo egreso':''}" data-tipo="egreso">${ico('sale')} Salió dinero</button>
         <button type="button" class="anotar-btn-tipo ${esIng?'activo ingreso':''}" data-tipo="ingreso">${ico('entra')} Entró dinero</button>
       </div>
-      ${esIng ? `<button type="button" class="aviso-ir" data-ir-ventas>${ico('carrito', 22)}<span><b>¿Es la venta de un turno?</b><span>Anótala en ${esSencillo() ? 'Ventas del día' : 'Cierres de caja'}</span></span><i>Ir</i></button>` : ''}
       <div class="anotar-cols">
         <div>
           <div class="anotar-paso">¿Cuánto?</div>
@@ -2673,6 +2799,7 @@ async function pintarAnotar(){
         </div>
         <div>
           <div class="anotar-paso">¿De qué es?</div>
+          ${esIng ? `<button type="button" class="aviso-ir" data-ir-ventas>${ico('carrito', 22)}<span><b>¿Es la venta de un turno?</b><span>Anótala en ${esSencillo() ? 'Ventas del día' : 'Cierres de caja'}</span></span><i>Ir</i></button>` : `<button type="button" class="aviso-ir" data-ir-pagos>${ico('billete', 22)}<span><b>¿Le pagaste a un proveedor?</b><span>Su nombre ya está en Pagos del día</span></span><i>Ir</i></button>`}
           <div class="rubro-grid">
             ${rubros.map(r => `<button type="button" class="rubro-card ${ANOTAR.rubroId===r.id?'activo':''}" data-rubro="${r.id}"><span class="rubro-ico">${iconoRubro(r.nombre)}</span>${escHtml(r.nombre)}</button>`).join('')}
           </div>
@@ -2694,8 +2821,7 @@ async function pintarAnotar(){
         <button type="button" class="btn btn-primary btn-grande btn-block" id="anotar-guardar">Guardar</button>
       </div>
     </div>
-    ${(hoyRecs && hoyRecs.length) ? `<div class="panel"><h3>Lo último que anotaste hoy</h3>
-      ${hoyRecs.map(x => `<div class="fila-simple"><span>${x.tipo==='ingreso'?ico('entra',16):ico('sale',16)} ${escHtml(x.descripcion || (x.tipo==='ingreso'?'Entró dinero':'Salió dinero'))}</span><b>${fmtMoney(x.monto)}</b></div>`).join('')}</div>` : ''}
+    <div id="anotar-ultimos"></div>
   `;
   const inputMonto = document.getElementById('anotar-monto');
   inputMonto.addEventListener('input', ()=>{
@@ -2720,25 +2846,47 @@ async function pintarAnotar(){
     ANOTAR.cuentaId = e.target.value;
     try{ localStorage.setItem('anotar_cuenta_'+ESTADO.empresaActual, e.target.value); }catch(err){}
   });
-  document.getElementById('anotar-fecha').addEventListener('change', (e)=>{ ANOTAR.fecha = e.target.value; });
+  document.getElementById('anotar-fecha').addEventListener('change', (e)=>{ ANOTAR.fecha = e.target.value || hoyLocal(); elegirDia(ANOTAR.fecha); });
   main.querySelectorAll('[data-dia]').forEach(b => b.addEventListener('click', ()=>{
-    const f = sumarDiasLocal(Number(b.dataset.dia)); ANOTAR.fecha = f; document.getElementById('anotar-fecha').value = f;
+    const f = sumarDiasLocal(Number(b.dataset.dia)); ANOTAR.fecha = f; elegirDia(f); document.getElementById('anotar-fecha').value = f;
   }));
   ANOTAR.mp = activarMetodoPago('anotar', ANOTAR.metodos, {
     cuentas: ANOTAR.cuentas, selectCuenta: document.getElementById('anotar-cuenta'), inicial: ANOTAR.metodoId,
     alCambiar: (id, cuentaId) => { ANOTAR.metodoId = id; if(cuentaId !== null) ANOTAR.cuentaId = cuentaId; },
     alEscribirRef: v => { ANOTAR.ref = v; },
   });
-  const marcarDia = ()=> main.querySelectorAll('[data-dia]').forEach(b => b.classList.toggle('activo', sumarDiasLocal(Number(b.dataset.dia)) === ANOTAR.fecha));
+  const marcarDia = ()=>{
+    main.querySelectorAll('[data-dia]').forEach(b => b.classList.toggle('activo', sumarDiasLocal(Number(b.dataset.dia)) === ANOTAR.fecha));
+    document.getElementById('anotar-guardar').textContent = textoGuardar(ANOTAR.fecha);
+    pintarUltimosAnotados();
+  };
   document.getElementById('anotar-fecha').addEventListener('change', marcarDia);
   main.querySelectorAll('[data-dia]').forEach(b => b.addEventListener('click', marcarDia));
   marcarDia();
   main.querySelector('[data-ir-empleados]')?.addEventListener('click', ()=>{ subtabNomina = 'empleados'; irA('nomina'); });
+  main.querySelector('[data-ir-pagos]')?.addEventListener('click', ()=>{ PAGOS.parte = 'proveedores'; irA('pagos_dia'); });
   main.querySelector('[data-ir-ventas]')?.addEventListener('click', ()=>{ CIERRE.fecha = ANOTAR.fecha || hoyLocal(); irA('cierres'); });
   const avisoSueldo = ()=>{ const r = rubros.find(x => x.id === ANOTAR.rubroId); document.getElementById('anotar-sueldo').classList.toggle('oculto', esIng || !r || !/planilla|sueldo|salario/i.test(r.nombre)); };
   main.querySelectorAll('[data-rubro]').forEach(b => b.addEventListener('click', avisoSueldo));
   avisoSueldo();
   document.getElementById('anotar-guardar').addEventListener('click', guardarAnotacion);
+}
+
+async function pintarUltimosAnotados(){
+  const fecha = ANOTAR.fecha;
+  const { data } = await sb.from('recibos').select('id, tipo, monto, descripcion').eq('empresa_id', ESTADO.empresaActual).eq('fecha', fecha).order('creado_en', { ascending:false }).limit(6);
+  const cont = document.getElementById('anotar-ultimos');
+  if(!cont || fecha !== ANOTAR.fecha) return;
+  cont.innerHTML = (data || []).length ? `<div class="panel"><h3>Ya anotado ${diaCorto(fecha)}</h3>${data.map(x => `<div class="linea"><span class="linea-ico">${ico(x.tipo === 'ingreso' ? 'entra' : 'sale')}</span><span class="linea-txt"><b>${escHtml(x.descripcion || (x.tipo === 'ingreso' ? 'Entró dinero' : 'Salió dinero'))}</b></span><span class="mono">${fmtMoney(x.monto)}</span></div>`).join('')}</div>` : '';
+}
+
+async function pareceCorrecto(p){
+  const { data: iguales } = await sb.from('recibos').select('id, descripcion').eq('empresa_id', p.empresa_id).eq('tipo', p.tipo).eq('fecha', p.fecha).eq('monto', p.monto).limit(1);
+  if(iguales && iguales.length && !(await preguntar(`Ya hay ${fmtMoney(p.monto)} ${diaCorto(p.fecha)}`, { si: 'Anotar otra vez', no: 'Revisar', mejorNo: true, detalle: iguales[0].descripcion || 'Puede que ya lo hayas anotado.' }))) return false;
+  const montos = (ANOTAR.previos || []).filter(r => r.categoria_id === p.categoria_id).map(r => Number(r.monto)).sort((a, b) => a - b);
+  const normal = montos.length >= 5 ? montos[Math.floor(montos.length / 2)] : 0;
+  if(normal && p.monto >= normal * 8) return preguntar(`¿${fmtMoney(p.monto)} está bien?`, { si: 'Sí, está bien', no: 'Corregir', detalle: `Casi siempre es como ${fmtMoney(normal)}.` });
+  return true;
 }
 
 function descripcionAnotar(){
@@ -2766,10 +2914,12 @@ async function guardarAnotacion(){
     creado_por: ESTADO.usuario.id,
     empresa_id: ESTADO.empresaActual,
   };
-  boton.disabled = true; boton.textContent = 'Guardando…';
+  boton.disabled = true;
+  if(!(await pareceCorrecto(payload))){ boton.disabled = false; return; }
+  boton.textContent = 'Guardando…';
   const { data, error } = await sb.from('recibos').insert(payload).select('id').single();
   if(error){
-    boton.disabled = false; boton.textContent = 'Guardar';
+    boton.disabled = false; boton.textContent = textoGuardar(payload.fecha);
     mostrarToast('No se pudo guardar. Intenta de nuevo.'); console.error(error); return;
   }
   registrarAuditoria('recibos', data.id, 'crear', `${payload.tipo} — ${fmtMoney(payload.monto)}`);
@@ -2778,6 +2928,7 @@ async function guardarAnotacion(){
     if(e2){ mostrarToast('No se pudo deshacer.'); console.error(e2); return; }
     registrarAuditoria('recibos', data.id, 'eliminar', 'Deshecho al momento de anotar');
     mostrarToast('Deshecho. No quedó anotado.');
+    if(ESTADO.vistaActual === 'anotar') pintarUltimosAnotados();
   });
   ANOTAR.monto = ''; ANOTAR.rubroId = null; ANOTAR.metodoId = idEfectivo(ANOTAR.metodos); ANOTAR.ref = ''; ANOTAR.fecha = payload.fecha;
   pintarAnotar();
@@ -2996,6 +3147,7 @@ async function pintarCalendarioMini(){
     verCxc ? sb.from('cuentas_por_cobrar').select('saldo_pendiente, fecha_vencimiento, clientes_credito(nombre)').eq('empresa_id', emp).neq('estatus','cobrado').lte('fecha_vencimiento', hasta) : vacio,
     verFijos ? sb.from('gastos_recurrentes').select('*').eq('empresa_id', emp).eq('activo', true).lte('proximo_vencimiento', hasta) : vacio,
   ]);
+  if(!cont.isConnected) return;
   const ev = {}; // fecha -> [{tipo, txt, monto, ir}]
   const add = (f, o) => { if(!f) return; const k = f < hoy ? 'atrasado' : f; (ev[k] = ev[k] || []).push({ ...o, fecha:f }); };
   (cxp.data||[]).forEach(r => add(r.fecha_vencimiento, { tipo:'pagar', txt:(r.proveedores ? r.proveedores.nombre : 'Factura'), monto:r.saldo_pendiente, ir:'cuentas_por_pagar' }));
@@ -3053,18 +3205,20 @@ async function vistaInicioSencillo(){
   const nada = Promise.resolve({ data: [] });
   const verEmpleados = tienePermiso('nomina', 'puede_ver');
   const [cuentas, cxp, recibos, fijos, cierres, empleados, pagosEmp] = await Promise.all([
-    verCuentas ? sb.from('cuentas').select('nombre, tipo, saldo_actual').eq('empresa_id', emp).eq('activo', true).order('nombre') : nada,
+    verCuentas ? sb.from('cuentas').select('id, nombre, tipo, saldo_actual').eq('empresa_id', emp).eq('activo', true).order('nombre') : nada,
     verCxp ? sb.from('cuentas_por_pagar').select('id, saldo_pendiente, fecha_vencimiento, estatus, proveedores(nombre)').eq('empresa_id', emp).neq('estatus','pagado').lte('fecha_vencimiento', en7).order('fecha_vencimiento') : nada,
-    verRecibos ? sb.from('recibos').select('tipo, monto, descripcion, categorias_gasto(nombre)').eq('empresa_id', emp).eq('fecha', hoy).order('creado_en', { ascending:false }) : nada,
+    verRecibos ? movimientosDe(sumarDiasLocal(-6), hoy).then(data => ({ data }), error => { console.error(error); return { data: [] }; }) : nada,
     verFijos ? sb.from('gastos_recurrentes').select('*').eq('empresa_id', emp).eq('activo', true).lte('proximo_vencimiento', en7).order('proximo_vencimiento') : nada,
-    verRecibos ? sb.from('cierres_caja').select('caja, turno').eq('empresa_id', emp).eq('fecha', hoy) : nada,
+    verRecibos ? sb.from('cierres_caja').select('caja, turno, fecha').eq('empresa_id', emp).gte('fecha', sumarDiasLocal(-6)) : nada,
     verEmpleados ? sb.from('empleados').select('id, en_planilla').eq('empresa_id', emp).eq('activo', true) : nada,
     verEmpleados ? sb.from('pagos_planilla').select('empleado_id, tipo, periodo, fecha_pago').eq('empresa_id', emp).gte('fecha_pago', sumarDiasLocal(-70)) : nada,
   ]);
   if(ESTADO.vistaActual !== 'dashboard') return;
   const suma = (l, f) => l.reduce((a, x) => a + Number(f(x)), 0);
-  const deHoy = recibos.data || [], salio = deHoy.filter(r => r.tipo === 'egreso'), entro = deHoy.filter(r => r.tipo === 'ingreso');
-  const nCierres = (cierres.data || []).length;
+  const semana = recibos.data || [], deHoy = semana.filter(m => m.fecha === hoy), salio = deHoy.filter(m => m.tipo === 'egreso' && m.origen === 'recibo');
+  const turnosDe = f => (cierres.data || []).filter(c => c.fecha === f).length, nCierres = turnosDe(hoy);
+  const dias = [-6, -5, -4, -3, -2, -1, 0].map(sumarDiasLocal).map(f => ({ f, hay: semana.some(m => m.fecha === f && m.origen !== 'sueldo') || turnosDe(f) > 0 }));
+  const vacios = dias.filter(d => !d.hay && d.f !== hoy).length;
   const quincena = resumenQuincena(empleados.data || [], pagosEmp.data || []);
   const porPagar = [
     ...(cxp.data || []).map(f => ({ n: f.proveedores ? f.proveedores.nombre : 'Factura', m: f.saldo_pendiente, f: f.fecha_vencimiento, i: ico('papel') })),
@@ -3082,6 +3236,7 @@ async function vistaInicioSencillo(){
       ${quincena ? tarea(!quincena.faltan && !quincena.nada, 'personas', 'Empleados', quincena.texto, quincena.faltan && tienePermiso('nomina', 'puede_crear') ? 'Pagar' : 'Ver', 'nomina', quincena.toca && quincena.faltan > 0) : ''}
       ${anota ? tarea(nCierres >= 4, 'carrito', 'Ventas de hoy', nCierres ? `${nCierres} de 4 turnos anotados` : 'Lo que se vendió en cada turno', nCierres >= 4 ? 'Ver' : 'Anotar', 'cierres', salio.length > 0 && nCierres < 4 && !(quincena && quincena.toca && quincena.faltan)) : ''}
     </section>
+    ${verRecibos ? `<section class="panel semana"><h3>Tu semana <span>${vacios ? (vacios === 1 ? '1 día sin anotar' : `${vacios} días sin anotar`) : 'Todo anotado'}</span></h3><div class="semana-dias">${dias.map(d => `<button type="button" data-semana="${d.f}" class="${d.hay ? 'si' : ''} ${d.f === hoy ? 'hoy' : ''}" aria-label="${mayuscula(nombreDia(d.f))}: ${d.hay ? 'anotado' : 'sin anotar'}"><span>${d.f === hoy ? 'Hoy' : mayuscula(nombreDia(d.f, { weekday:'short' }).replace('.', ''))}</span><b>${Number(d.f.slice(8))}</b><i>${d.hay ? ico('palomita', 14) : ''}</i></button>`).join('')}</div></section>` : ''}
     <div class="inicio-cols">
       ${(verCxp || verFijos) ? `<section class="panel area-pagar"><h3>Por pagar esta semana ${porPagar.length ? `<b class="mono">${fmtMoney(suma(porPagar, x => x.m))}</b>` : ''}</h3>
         ${porPagar.length ? porPagar.slice(0, 6).map(x => `<button type="button" class="linea ${x.f < hoy ? 'mal' : ''}" data-facturas>
@@ -3090,22 +3245,41 @@ async function vistaInicioSencillo(){
           : '<div class="vacio">No hay nada por pagar esta semana.</div>'}
       </section>` : ''}
         ${verRecibos ? `<section class="panel area-hoy"><h3>Hoy</h3><div class="dos">
-          <div><span>Entró</span><b class="mono bien">${fmtMoney(suma(entro, r => r.monto))}</b></div>
-          <div><span>Salió</span><b class="mono">${fmtMoney(suma(salio, r => r.monto))}</b></div></div>
-          ${deHoy.slice(0, 4).map(r => `<div class="linea"><span class="linea-ico">${ico(r.tipo === 'ingreso' ? 'entra' : 'sale')}</span><span class="linea-txt"><b>${escHtml(r.descripcion || (r.categorias_gasto ? r.categorias_gasto.nombre : 'Sin nota'))}</b></span><span class="mono">${fmtMoney(r.monto)}</span></div>`).join('')}
+          <div><span>Entró</span><b class="mono bien">${fmtMoney(sumaDe(deHoy, 'ingreso'))}</b></div>
+          <div><span>Salió</span><b class="mono">${fmtMoney(sumaDe(deHoy, 'egreso'))}</b></div></div>
+          ${deHoy.slice(0, 4).map(r => `<div class="linea"><span class="linea-ico">${ico(r.origen === 'sueldo' ? 'personas' : r.tipo === 'ingreso' ? 'entra' : 'sale')}</span><span class="linea-txt"><b>${escHtml(r.detalle)}</b></span><span class="mono">${fmtMoney(r.monto)}</span></div>`).join('')}
           ${deHoy.length > 4 ? '<button type="button" class="btn btn-ghost btn-block" data-ir="recibos">Ver todo lo de hoy</button>' : ''}</section>` : ''}
         ${cajas.length ? `<section class="panel area-dinero"><h3>Mi dinero</h3>
-          ${cajas.map(k => `<button type="button" class="linea" data-ir="cuentas"><span class="linea-ico">${ico(k.tipo === 'banco' ? 'banco' : 'billete')}</span><span class="linea-txt"><b>${escHtml(k.nombre)}</b>${Number(k.saldo_actual) < 0 ? '<span>Faltan ventas por anotar</span>' : ''}</span><span class="mono ${Number(k.saldo_actual) < 0 ? 'mal' : ''}">${fmtMoney(k.saldo_actual)}</span></button>`).join('')}</section>` : ''}
+          ${cajas.map(k => `<button type="button" class="linea" data-ir="cuentas" data-caja="${k.id}"><span class="linea-ico">${ico(k.tipo === 'banco' ? 'banco' : 'billete')}</span><span class="linea-txt"><b>${escHtml(k.nombre)}</b>${Number(k.saldo_actual) < 0 ? '<span>Cuenta lo que hay y corrígelo</span>' : ''}</span><span class="mono ${Number(k.saldo_actual) < 0 ? 'mal' : ''}">${fmtMoney(k.saldo_actual)}</span></button>`).join('')}</section>` : ''}
     </div>
     <details class="panel inicio-cal"><summary>Calendario de pagos</summary><div id="cal-mini"><div class="vacio">Cargando…</div></div></details>
   </div>`;
   main.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', ()=>{
+    const caja = cajas.find(k => k.id === b.dataset.caja);
+    if(caja && Number(caja.saldo_actual) < 0 && tienePermiso('cuentas', 'puede_editar')) return abrirFormAjuste(caja);
     if(b.dataset.ir === 'cierres') CIERRE.fecha = hoy;
+    if(b.dataset.ir === 'pagos_dia'){ PAGOS.parte = 'proveedores'; elegirDia(hoy); }
+    if(b.dataset.ir === 'recibos') LIBRO.mes = hoy.slice(0, 7);
     if(b.dataset.ir === 'nomina') subtabNomina = 'empleados';
     irA(b.dataset.ir);
   }));
+  main.querySelectorAll('[data-semana]').forEach(b => b.addEventListener('click', ()=> abrirDiaSemana(b.dataset.semana, semana.filter(m => m.fecha === b.dataset.semana), turnosDe(b.dataset.semana))));
   main.querySelectorAll('[data-facturas]').forEach(b => b.addEventListener('click', ()=>{ PAGOS.parte = 'facturas'; irA('pagos_dia'); }));
   main.querySelector('.inicio-cal').addEventListener('toggle', e => { if(e.target.open){ CALMINI.anio = null; pintarCalendarioMini(); } });
+}
+function abrirDiaSemana(f, movs, turnos){
+  const gastos = movs.filter(m => m.tipo === 'egreso'), anota = tienePermiso('recibos', 'puede_crear');
+  const opcion = (id, icono, titulo, detalle) => `<button type="button" data-hacer="${id}">${ico(icono, 22)}<span>${titulo}<small>${detalle}</small></span></button>`;
+  abrirModal(`<h3>${mayuscula(nombreDia(f))}</h3><div class="opciones-grandes con-detalle">
+    ${anota ? opcion('gastos', 'billete', 'Anotar pagos', gastos.length ? `Ya hay ${gastos.length} por ${fmtMoney(sumaDe(gastos, 'egreso'))}` : 'No hay ninguno') : ''}
+    ${opcion('ventas', 'carrito', anota ? 'Anotar ventas' : 'Ver ventas', turnos ? `${turnos} de 4 turnos` : 'No hay ninguna')}
+    ${movs.length ? opcion('ver', 'papel', 'Ver todo lo de ese día', movs.length === 1 ? '1 movimiento' : `${movs.length} movimientos`) : ''}</div>`);
+  document.querySelectorAll('#modal-overlay [data-hacer]').forEach(b => b.addEventListener('click', ()=>{
+    cerrarModal();
+    if(b.dataset.hacer === 'gastos'){ PAGOS.parte = 'proveedores'; elegirDia(f); irA('pagos_dia'); }
+    else if(b.dataset.hacer === 'ventas'){ CIERRE.fecha = f; irA('cierres'); }
+    else { LIBRO.mes = f.slice(0, 7); LIBRO.busca = ''; LIBRO.todos = false; filtroRecibosTipo = 'todos'; LIBRO.abiertos.clear(); LIBRO.abiertos.add(f); irA('recibos'); }
+  }));
 }
 function tipoDePago(pagos, empleadoId){
   const u = pagos.filter(p => p.empleado_id === empleadoId && (p.tipo === 'mensual' || p.tipo === 'quincenal')).sort((a, b) => String(b.periodo).localeCompare(String(a.periodo)))[0];
@@ -3165,6 +3339,7 @@ async function vistaPagosDia(){
   ponerRuta();
   const dueno = claveBorradorPagos();
   if(PAGOS.dueno !== dueno){ PAGOS.dueno = dueno; leerBorradorPagos(); }
+  if(!Object.values(PAGOS.montos).some(m => numeroDe(m) > 0)){ if(PAGOS.fecha !== diaElegido()) PAGOS.otroDia = false; PAGOS.fecha = diaElegido(); }
   const marco = `${encabezado('Pagos del día')}
     ${(anota && verFacturas) ? `<div class="partes" role="tablist">
       <button type="button" role="tab" aria-selected="${PAGOS.parte === 'proveedores'}" data-parte="proveedores">Proveedores</button>
@@ -3259,15 +3434,16 @@ async function pintarPagosProveedores(){
           <div class="pago-como"></div>
         </div>`; }).join('')}</div>
       <button type="button" class="btn btn-ghost btn-block" id="pagos-nuevo" title="Agrega un nombre nuevo a esta lista">${ico('mas', 18)} Agregar a alguien</button>
+      <button type="button" class="aviso-ir" id="pagos-otro">${ico('lapiz', 22)}<span><b>¿Fue otro gasto?</b><span>Compras, reparaciones y lo demás</span></span><i>Anotar</i></button>
     </section>
     <aside class="pagos-lado">
-    ${anotados.length ? `<section class="panel ya-anotado"><h3>Ya anotado ${PAGOS.fecha === hoy ? 'hoy' : 'ese día'} <b class="mono">${fmtMoney(anotados.reduce((a, r) => a + Number(r.monto), 0))}</b></h3>
+    ${anotados.length ? `<section class="panel ya-anotado"><h3>Ya anotado ${diaCorto(PAGOS.fecha)} <b class="mono">${fmtMoney(anotados.reduce((a, r) => a + Number(r.monto), 0))}</b></h3>
       ${anotados.map(r => `<div class="linea"><span class="linea-txt"><b>${escHtml(r.descripcion || 'Sin nota')}</b><span>${escHtml(nombreMetodo(r.metodo_pago_id))}</span></span><span class="mono">${fmtMoney(r.monto)}</span>
         ${borra ? `<button type="button" class="btn-icono" data-borrar-pago="${r.id}" aria-label="Borrar este pago" title="Borra este pago y devuelve el dinero a la caja">${ico('basura', 18)}</button>` : ''}</div>`).join('')}</section>` : ''}
     <div class="pagos-pie vacia" id="pagos-pie"><div class="pagos-lista" id="pagos-lista"></div><div class="pagos-suma"><span id="pagos-cuantos"></span><b class="mono" id="pagos-total"></b><button type="button" class="pagos-caja" id="pagos-caja"></button></div>
       <button type="button" class="btn btn-primary btn-grande" id="pagos-guardar">Guardar</button></div></aside></div>`;
 
-  const marcarDia = f => { PAGOS.fecha = f; guardarBorradorPagos(); pintarPagosProveedores(); };
+  const marcarDia = f => { PAGOS.fecha = f; elegirDia(f); PAGOS.envio = null; guardarBorradorPagos(); pintarPagosProveedores(); };
   cuerpo.querySelectorAll('[data-fecha]').forEach(b => b.addEventListener('click', ()=>{ PAGOS.otroDia = false; marcarDia(b.dataset.fecha); }));
   cuerpo.querySelector('[data-otro]').addEventListener('click', ()=>{ PAGOS.otroDia = true; pintarPagosProveedores(); });
   const inpFecha = document.getElementById('pagos-fecha');
@@ -3294,6 +3470,7 @@ async function pintarPagosProveedores(){
     pintarFormaPago(f);
   });
   document.getElementById('pagos-nuevo').addEventListener('click', abrirNuevaPersonaPago);
+  document.getElementById('pagos-otro').addEventListener('click', ()=>{ ANOTAR.tipo = 'egreso'; irA('anotar'); });
   document.getElementById('pagos-guardar').addEventListener('click', guardarPagosDia);
   document.getElementById('pagos-caja').addEventListener('click', cambiarCajaPagos);
   cuerpo.querySelectorAll('[data-borrar-pago]').forEach(b => b.addEventListener('click', async ()=>{
@@ -3336,7 +3513,7 @@ function pintarPiePagos(){
   const listos = pagosListos();
   pie.classList.toggle('vacia', !listos.length);
   const guardar = document.getElementById('pagos-guardar');
-  if(guardar.textContent !== 'Guardando…') guardar.disabled = !listos.length;
+  if(guardar.textContent !== 'Guardando…'){ guardar.disabled = !listos.length; guardar.textContent = textoGuardar(PAGOS.fecha); }
   document.getElementById('pagos-lista').innerHTML = listos.length
     ? listos.map(p => `<div><span>${escHtml(p.x.nombre)}<small>${escHtml(nombreMetodo(formaDe(p.x.clave)))}</small></span><b class="mono">${fmtMoney(p.monto)}</b></div>`).join('')
     : '<p>Escribe cuánto le pagaste a cada quien. Con Enter pasas al siguiente.</p>';
@@ -3388,6 +3565,8 @@ async function guardarPagosDia(){
   const listos = pagosListos();
   if(!listos.length || boton.disabled) return;
   for(const p of listos){
+    const igual = !PAGOS.envio && p.x.pagos.some(q => q.fecha === PAGOS.fecha && Number(q.monto) === p.monto);
+    if(igual && !(await preguntar(`${p.x.nombre} ya tiene ${fmtMoney(p.monto)} ${diaCorto(PAGOS.fecha)}`, { si: 'Anotar otra vez', no: 'Revisar', mejorNo: true, detalle: 'Puede que ya lo hayas anotado.' }))){ const i = document.getElementById('m-' + p.x.clave); i.focus(); i.select(); return; }
     if(p.x.normal > 0 && p.x.pagos.length >= 2 && p.monto >= p.x.normal * 4){
       const bien = await preguntar(`¿${fmtMoney(p.monto)} a ${p.x.nombre}?`, { si: 'Sí, está bien', no: 'Corregir', detalle: `Casi siempre son como ${fmtMoney(p.x.normal)}.` });
       if(!bien){ const i = document.getElementById('m-' + p.x.clave); i.focus(); i.select(); return; }
@@ -3410,7 +3589,7 @@ async function guardarPagosDia(){
   let { error } = await guardar(filas);
   if(esErrorColumna(error)) ({ error } = await guardar(filas.map(({ proveedor_id, ...r }) => r)));
   if(error && error.code !== '23505'){
-    boton.disabled = false; boton.textContent = 'Guardar';
+    boton.disabled = false; boton.textContent = textoGuardar(PAGOS.fecha);
     mostrarToast('No se guardó. Tus montos siguen aquí: intenta otra vez.'); console.error(error); return;
   }
   const total = filas.reduce((a, r) => a + r.monto, 0), fecha = PAGOS.fecha;
@@ -3447,7 +3626,9 @@ async function pintarPagosFacturas(){
     ...(fijos.data || []).filter(g => !esPagoDeCadaDia(g)).map(g => ({ id: 'g' + g.id, g, f: g.proximo_vencimiento, m: g.monto_estimado, n: g.nombre, s: FRECUENCIAS_TXT[g.frecuencia] || '', i: tipoGastoRec(g).ico, paga: tienePermiso('gastos_recurrentes', 'puede_crear') })),
   ].sort((a, b) => a.f < b.f ? -1 : 1);
   const grupos = [['Atrasado', d => d < 0], ['Esta semana', d => d >= 0 && d <= 7], ['Después', d => d > 7]].map(([t, ok]) => [t, lista.filter(x => ok(diasEntre(x.f)))]).filter(g => g[1].length);
-  cuerpo.innerHTML = '<div class="facturas-cols">' + (grupos.length ? grupos.map(([t, l]) => `<section class="panel"><h3>${t} <b class="mono">${fmtMoney(l.reduce((a, x) => a + Number(x.m), 0))}</b></h3>
+  const viejos = tienePermiso('gastos_recurrentes', 'puede_editar') ? lista.filter(x => x.g && diasEntre(x.f) < -31) : [];
+  cuerpo.innerHTML = (viejos.length ? `<button type="button" class="aviso-ir" id="poner-al-dia" style="margin:0 0 16px;">${ico('reloj', 22)}<span><b>${viejos.length === 1 ? '1 pago quedó' : `${viejos.length} pagos quedaron`} con fecha de hace más de un mes</b><span>Si ya los pagaste, pon la fecha al día</span></span><i>Revisar</i></button>` : '')
+    + '<div class="facturas-cols">' + (grupos.length ? grupos.map(([t, l]) => `<section class="panel"><h3>${t} <b class="mono">${fmtMoney(l.reduce((a, x) => a + Number(x.m), 0))}</b></h3>
       ${l.map(x => `<div class="linea alta ${t === 'Atrasado' ? 'mal' : ''}"><span class="linea-ico">${x.i}</span><span class="linea-txt"><b>${escHtml(x.n)}</b><span>${cuandoToca(x.f)} · ${escHtml(x.s)}</span></span><span class="mono">${fmtMoney(x.m)}</span>
         ${x.paga ? `<button type="button" class="btn ${t === 'Después' ? 'btn-ghost' : 'btn-primary'}" data-pagar="${x.id}">Pagar</button>` : ''}</div>`).join('')}</section>`).join('')
       : '<div class="panel"><div class="vacio">No hay nada por pagar.</div></div>')
@@ -3455,6 +3636,7 @@ async function pintarPagosFacturas(){
       ${tienePermiso('cuentas_por_pagar', 'puede_crear') ? `<button type="button" class="btn btn-ghost" data-nueva="factura">${ico('mas', 18)} Factura por pagar</button>` : ''}
       ${tienePermiso('gastos_recurrentes', 'puede_crear') ? `<button type="button" class="btn btn-ghost" data-nueva="fijo">${ico('mas', 18)} Pago de cada mes</button>` : ''}
       ${verFijos ? '<button type="button" class="btn btn-ghost" data-ver="gastos_recurrentes">Cambiar montos y fechas</button>' : ''}</div>`;
+  document.getElementById('poner-al-dia')?.addEventListener('click', ()=> abrirPonerAlDia(viejos.map(x => x.g)));
   cuerpo.querySelectorAll('[data-pagar]').forEach(b => b.addEventListener('click', ()=>{ const x = lista.find(y => y.id === b.dataset.pagar); if(x.g) abrirConfirmarGenerar(x.g); else abrirFormPago(x.r); }));
   cuerpo.querySelectorAll('[data-nueva]').forEach(b => b.addEventListener('click', ()=> b.dataset.nueva === 'factura' ? abrirFormCxp() : abrirFormGastoRec()));
   cuerpo.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', ()=> irA(b.dataset.ver)));
@@ -3490,7 +3672,7 @@ async function vistaDashboard(){
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <input type="month" id="comparativo-mes-a" value="${hoyLocal().slice(0,7)}">
           <span style="font-size:12px; color:var(--ink-faint);">vs</span>
-          <input type="month" id="comparativo-mes-b" value="${new Date(new Date().getFullYear(), new Date().getMonth()-1, 1).toISOString().slice(0,7)}">
+          <input type="month" id="comparativo-mes-b" value="${fechaLocal(new Date(new Date().getFullYear(), new Date().getMonth()-1, 1)).slice(0,7)}">
           <button class="btn btn-primary btn-sm" id="btn-comparar-meses">Comparar</button>
         </div>
       </div>
@@ -3517,6 +3699,7 @@ async function vistaDashboard(){
     verGastosRec ? sb.from('gastos_recurrentes').select('*, categorias_gasto(nombre)').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).order('proximo_vencimiento').limit(6) : Promise.resolve({ data: [] }),
     verCuentas ? sb.from('movimientos_caja').select('*, cuentas(nombre)').eq('empresa_id', ESTADO.empresaActual).order('creado_en', {ascending:false}).limit(8) : Promise.resolve({ data: [] }),
   ]);
+  if(!document.getElementById('kpis')) return;
 
   const totalCxp = (cxp.data||[]).reduce((a,r)=>a+Number(r.saldo_pendiente),0);
   const totalCxc = (cxc.data||[]).reduce((a,r)=>a+Number(r.saldo_pendiente),0);
@@ -3595,22 +3778,14 @@ async function vistaDashboard(){
    Reutiliza el mismo criterio de "movimiento" que Reportes: cobros +
    pagos + recibos. */
 async function totalesPeriodoRapido(desde, hasta){
-  const [cobros, pagos, recibos] = await Promise.all([
-    sb.from('cobros_recibidos').select('monto').eq('empresa_id', ESTADO.empresaActual).gte('fecha_cobro', desde).lte('fecha_cobro', hasta),
-    sb.from('pagos_realizados').select('monto').eq('empresa_id', ESTADO.empresaActual).gte('fecha_pago', desde).lte('fecha_pago', hasta),
-    sb.from('recibos').select('monto, tipo').eq('empresa_id', ESTADO.empresaActual).gte('fecha', desde).lte('fecha', hasta),
-  ]);
-  const ingresos = (cobros.data || []).reduce((a, r) => a + Number(r.monto), 0)
-    + (recibos.data || []).filter(r => r.tipo === 'ingreso').reduce((a, r) => a + Number(r.monto), 0);
-  const egresos = (pagos.data || []).reduce((a, r) => a + Number(r.monto), 0)
-    + (recibos.data || []).filter(r => r.tipo === 'egreso').reduce((a, r) => a + Number(r.monto), 0);
-  return { ingresos, egresos };
+  const movs = await movimientosDe(desde, hasta);
+  return { ingresos: sumaDe(movs, 'ingreso'), egresos: sumaDe(movs, 'egreso') };
 }
 
-function filaComparativa(etiqueta, actual, anterior){
+function filaComparativa(etiqueta, actual, anterior, subirEsBueno = true){
   const variacion = anterior > 0 ? ((actual - anterior) / anterior * 100) : (actual > 0 ? 100 : 0);
   const subio = variacion >= 0;
-  const color = subio ? '#1B7A48' : '#B23B3B';
+  const color = subio === subirEsBueno ? 'var(--bien)' : 'var(--danger)';
   const flecha = subio ? '▲' : '▼';
   return `
     <div class="fila-comparativa" data-ir="reportes" style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:2px solid var(--line); cursor:pointer;">
@@ -3633,19 +3808,19 @@ async function cargarComparativoMensual(mesA, mesB){
     const [anioB, numMesB] = mesB.split('-').map(Number);
     const esMesActualA = anioA === hoy.getFullYear() && numMesA - 1 === hoy.getMonth();
     const esMesActualB = anioB === hoy.getFullYear() && numMesB - 1 === hoy.getMonth();
-    inicioA = new Date(anioA, numMesA - 1, 1).toISOString().slice(0, 10);
-    finA = (esMesActualA ? hoy : new Date(anioA, numMesA, 0)).toISOString().slice(0, 10);
-    inicioB = new Date(anioB, numMesB - 1, 1).toISOString().slice(0, 10);
-    finB = (esMesActualB ? hoy : new Date(anioB, numMesB, 0)).toISOString().slice(0, 10);
+    inicioA = fechaLocal(new Date(anioA, numMesA - 1, 1));
+    finA = fechaLocal(esMesActualA ? hoy : new Date(anioA, numMesA, 0));
+    inicioB = fechaLocal(new Date(anioB, numMesB - 1, 1));
+    finB = fechaLocal(esMesActualB ? hoy : new Date(anioB, numMesB, 0));
     const nombreA = new Intl.DateTimeFormat('es-GT', { month:'long', year:'numeric' }).format(new Date(anioA, numMesA - 1, 1));
     const nombreB = new Intl.DateTimeFormat('es-GT', { month:'long', year:'numeric' }).format(new Date(anioB, numMesB - 1, 1));
     etiquetaA = nombreA.charAt(0).toUpperCase() + nombreA.slice(1);
     etiquetaB = nombreB.charAt(0).toUpperCase() + nombreB.slice(1);
   } else {
-    inicioA = new Date(hoy.getFullYear(), hoy.getMonth(), 1).toISOString().slice(0, 10);
-    finA = hoy.toISOString().slice(0, 10);
-    finB = new Date(hoy.getFullYear(), hoy.getMonth(), 0).toISOString().slice(0, 10);
-    inicioB = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1).toISOString().slice(0, 10);
+    inicioA = fechaLocal(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
+    finA = fechaLocal(hoy);
+    finB = fechaLocal(new Date(hoy.getFullYear(), hoy.getMonth(), 0));
+    inicioB = fechaLocal(new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1));
     etiquetaA = 'Este mes'; etiquetaB = 'Mes pasado';
   }
 
@@ -3658,7 +3833,7 @@ async function cargarComparativoMensual(mesA, mesB){
   cont.innerHTML = `
     <div style="font-size:11.5px; color:var(--ink-faint); margin-bottom:10px; font-weight:700;">${etiquetaA} vs. ${etiquetaB}</div>
     ${filaComparativa('Ingresos', datosA.ingresos, datosB.ingresos)}
-    ${filaComparativa('Egresos', datosA.egresos, datosB.egresos)}
+    ${filaComparativa('Egresos', datosA.egresos, datosB.egresos, false)}
   `;
   cont.querySelectorAll('[data-ir]').forEach(el => el.addEventListener('click', () => irA(el.dataset.ir)));
 }
@@ -3864,7 +4039,7 @@ async function generarLibroRespaldo(){
 
 function nombreArchivoRespaldo(){
   const nombreEmpresa = (ESTADO.empresa?.nombre || 'empresa').replace(/[^a-z0-9]+/gi, '_');
-  return `respaldo_${nombreEmpresa}_${new Date().toISOString().slice(0, 10)}.xlsx`;
+  return `respaldo_${nombreEmpresa}_${hoyLocal()}.xlsx`;
 }
 
 async function generarRespaldoCompleto(){
@@ -4516,7 +4691,7 @@ async function cargarTablaCuentas(){
           <td>${c.activo ? 'Activa' : 'Inactiva'}</td>
           <td style="white-space:nowrap;">
             ${puedeEditar ? `<button class="btn btn-ghost btn-sm" data-editar="${c.id}">Editar</button>` : ''}
-            ${puedeEditar ? `<button class="btn btn-ghost btn-sm" data-ajustar="${c.id}">Ajustar</button>` : ''}
+            ${puedeEditar ? `<button class="btn btn-ghost btn-sm" data-ajustar="${c.id}">Contar</button>` : ''}
             ${puedeEditar ? `<button class="btn btn-ghost btn-sm" data-depositar="${c.id}">Depósito</button>` : ''}
             <button class="btn btn-ghost btn-sm" data-conciliar="${c.id}">Conciliar</button>
             ${puedeEliminar ? `<button class="btn btn-ghost btn-sm" data-toggle="${c.id}" data-activo="${c.activo}">${c.activo ? 'Desactivar' : 'Activar'}</button>` : ''}
@@ -4622,45 +4797,34 @@ function abrirFormCuenta(c){
 }
 
 function abrirFormAjuste(c){
+  const antes = Number(c.saldo_actual);
   abrirModal(`
-    <h3>Ajustar saldo — ${c.nombre}</h3>
-    <div style="font-size:12.5px; color:var(--ink-soft); margin-bottom:14px;">
-      Saldo actual: <strong class="mono">${fmtMoney(c.saldo_actual)}</strong>.
-    </div>
+    <h3>Contar ${escHtml(c.nombre.trim())}</h3>
     <form id="form-ajuste">
-      <div class="grid-form" style="grid-template-columns:1fr 1fr;">
-        <div class="campo-inline">
-          <label>Tipo de ajuste</label>
-          <select name="direccion">
-            <option value="aumentar">Aumentar saldo</option>
-            <option value="reducir">Reducir saldo</option>
-          </select>
-        </div>
-        <div class="campo-inline"><label>Monto</label><input name="monto_abs" type="number" step="0.01" min="0.01" required></div>
-        <div class="campo-inline" style="grid-column:1/-1;"><label>Motivo</label><input name="motivo" placeholder="Ej. conteo de caja, corrección…" required></div>
-      </div>
+      <div class="campo-inline"><label for="ajuste-real">¿Cuánto dinero hay de verdad?</label><input id="ajuste-real" name="real" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" required></div>
+      <div class="ayuda-corta" style="margin:10px 0;">El sistema dice <b class="mono">${fmtMoney(antes)}</b>. <span id="ajuste-dif"></span></div>
+      <div class="campo-inline"><label for="ajuste-motivo">Motivo</label><input id="ajuste-motivo" name="motivo" value="Conteo de caja" required></div>
       <div class="modal-acciones">
         <button type="button" class="btn btn-ghost" id="btn-cancelar-ajuste">Cancelar</button>
-        <button type="submit" class="btn btn-primary">Registrar ajuste</button>
+        <button type="submit" class="btn btn-primary">Guardar</button>
       </div>
     </form>
   `);
+  const real = document.getElementById('ajuste-real'), dif = ()=> Math.round((Number(real.value) - antes) * 100) / 100;
+  real.addEventListener('input', ()=>{ const d = dif(); document.getElementById('ajuste-dif').textContent = real.value === '' ? '' : d ? `Se ${d > 0 ? 'suman' : 'restan'} ${fmtMoney(Math.abs(d))}.` : 'Cuadra.'; });
   document.getElementById('btn-cancelar-ajuste').addEventListener('click', cerrarModal);
   document.getElementById('form-ajuste').addEventListener('submit', async (ev)=>{
     ev.preventDefault();
-    const fd = new FormData(ev.target);
-    const montoAbs = Number(fd.get('monto_abs'));
-    const motivo = fd.get('motivo');
-    if(!montoAbs){ mostrarToast('El monto no puede ser cero.'); return; }
-    const monto = fd.get('direccion') === 'reducir' ? -montoAbs : montoAbs;
-    const desbloquear = bloquearEnvio(ev.target, 'Registrando…');
+    const monto = dif();
+    if(!monto){ cerrarModal(); mostrarToast('Ya cuadraba. No hubo que cambiar nada.'); return; }
+    const desbloquear = bloquearEnvio(ev.target, 'Guardando…');
     const { error } = await sb.rpc('fn_registrar_ajuste_caja', {
-      p_cuenta_id: c.id, p_monto: monto, p_motivo: motivo, p_usuario_id: ESTADO.usuario.id,
+      p_cuenta_id: c.id, p_monto: monto, p_motivo: document.getElementById('ajuste-motivo').value.trim() || 'Conteo de caja', p_usuario_id: ESTADO.usuario.id,
     });
-    if(error){ desbloquear(); mostrarToast('No se pudo registrar el ajuste.'); console.error(error); return; }
+    if(error){ desbloquear(); mostrarToast('No se pudo guardar.'); console.error(error); return; }
     cerrarModal();
-    mostrarToast('Ajuste registrado.');
-    cargarTablaCuentas();
+    mostrarToast(`Listo: ${c.nombre.trim()} tiene ${fmtMoney(antes + monto)}.`);
+    if(document.getElementById('tabla-cuentas')) cargarTablaCuentas(); else refrescarVistaActual();
   });
 }
 
@@ -4749,8 +4913,8 @@ async function cargarConciliacion(cuenta){
   const cont = document.getElementById('conciliacion-contenido');
   if(!cont) return;
   cont.innerHTML = '<div class="vacio">Cargando…</div>';
-  const desde = new Date(conciliacionAnio, conciliacionMes, 1).toISOString().slice(0, 10);
-  const hasta = new Date(conciliacionAnio, conciliacionMes + 1, 0).toISOString().slice(0, 10);
+  const desde = fechaLocal(new Date(conciliacionAnio, conciliacionMes, 1));
+  const hasta = fechaLocal(new Date(conciliacionAnio, conciliacionMes + 1, 0));
   const { data, error } = await sb.from('movimientos_caja').select('*')
     .eq('cuenta_id', cuenta.id).gte('fecha', desde).lte('fecha', hasta).order('fecha');
   if(error){ cont.innerHTML = '<div class="vacio">No se pudo cargar.</div>'; return; }
@@ -5592,89 +5756,71 @@ function abrirFormCliente(c){
 }
 
 /* ---------- Recibos ---------- */
-let filtroRecibosTipo = 'todos'; // todos | ingreso | egreso
-let limiteRecibos = 100;
+let filtroRecibosTipo = 'todos';
+const LIBRO = { mes:null, busca:'', todos:false, abiertos:new Set(), movs:[] };
 
 async function vistaRecibos(){
   const main = document.getElementById('main');
-  const puedeCrear = tienePermiso('recibos', 'puede_crear');
-  main.innerHTML = encabezado('Recibos', 'Ingresos y egresos sueltos, con comprobante opcional') + `
-    <div class="panel">
-      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:end; justify-content:space-between; margin-bottom:14px;">
-        <div class="campo-inline" style="min-width:160px;">
-          <label>Tipo</label>
-          <select id="recibos-filtro-tipo">
-            <option value="todos" ${filtroRecibosTipo==='todos'?'selected':''}>Todos</option>
-            <option value="ingreso" ${filtroRecibosTipo==='ingreso'?'selected':''}>Ingresos</option>
-            <option value="egreso" ${filtroRecibosTipo==='egreso'?'selected':''}>Egresos</option>
-          </select>
-        </div>
-        ${puedeCrear ? '<button class="btn btn-primary" id="btn-nuevo-recibo">Nuevo recibo</button>' : ''}
-      </div>
-      <div id="tabla-recibos"><div class="vacio">Cargando…</div></div>
+  const mesHoy = hoyLocal().slice(0, 7);
+  if(!LIBRO.mes || LIBRO.mes > mesHoy) LIBRO.mes = mesHoy;
+  if(!document.getElementById('tabla-recibos')) main.innerHTML = encabezado('Recibos', 'Todo lo que entró y salió, también los sueldos') + `
+    <div class="libro-barra">
+      <div class="libro-mes"><button type="button" class="btn-icono" id="libro-antes" aria-label="Mes anterior">${ico('izquierda', 20)}</button><b id="libro-mes" aria-live="polite"></b><button type="button" class="btn-icono" id="libro-despues" aria-label="Mes siguiente">${ico('derecha', 20)}</button></div>
+      <div class="pagos-dia" role="group" aria-label="Qué mostrar">${[['todos', 'Todo'], ['egreso', 'Salió'], ['ingreso', 'Entró']].map(([v, n]) => `<button type="button" data-libro-tipo="${v}">${n}</button>`).join('')}</div>
+      ${tienePermiso('recibos', 'puede_crear') ? '<button type="button" class="btn btn-primary" id="btn-nuevo-recibo">Anotar</button>' : ''}
     </div>
-  `;
-  document.getElementById('recibos-filtro-tipo').addEventListener('change', (e)=>{
-    filtroRecibosTipo = e.target.value; cargarTablaRecibos();
-  });
-  if(puedeCrear) document.getElementById('btn-nuevo-recibo').addEventListener('click', ()=> abrirFormRecibo());
+    <div class="panel">
+      <div id="libro-sumas"></div>
+      <input type="search" class="buscar-lista" id="libro-busca" aria-label="Buscar" placeholder="Buscar por nombre, nota, rubro o monto…" value="${escHtml(LIBRO.busca)}">
+      <div id="tabla-recibos"><div class="vacio">Cargando…</div></div>
+    </div>`;
+  const mover = n => { const d = new Date(LIBRO.mes + '-15T12:00:00'); d.setMonth(d.getMonth() + n); LIBRO.mes = fechaLocal(d).slice(0, 7); LIBRO.todos = false; LIBRO.abiertos.clear(); cargarTablaRecibos(); };
+  document.getElementById('libro-antes').onclick = ()=> mover(-1);
+  document.getElementById('libro-despues').onclick = ()=> mover(1);
+  main.querySelectorAll('[data-libro-tipo]').forEach(b => { b.onclick = ()=>{ filtroRecibosTipo = b.dataset.libroTipo; pintarLibro(); }; });
+  document.getElementById('libro-busca').oninput = e => { LIBRO.busca = e.target.value; if(!LIBRO.busca.trim() && LIBRO.todos){ LIBRO.todos = false; cargarTablaRecibos(); } else pintarLibro(); };
+  const nuevo = document.getElementById('btn-nuevo-recibo'); if(nuevo) nuevo.onclick = ()=> irA('anotar');
   await cargarTablaRecibos();
 }
 
 async function cargarTablaRecibos(){
-  const cont = document.getElementById('tabla-recibos');
-  let q = sb.from('recibos')
-    .select('*, categorias_gasto(nombre), cuentas(nombre), metodos_pago(nombre)')
-    .eq('empresa_id', ESTADO.empresaActual)
-    .order('fecha', { ascending:false })
-    .limit(limiteRecibos);
-  if(filtroRecibosTipo !== 'todos') q = q.eq('tipo', filtroRecibosTipo);
-  const { data, error } = await q;
-  if(error){ cont.innerHTML = '<div class="vacio">No se pudo cargar.</div>'; console.error(error); return; }
+  if(!document.getElementById('tabla-recibos')){ if(ESTADO.vistaActual === 'reportes') cargarDatosReporte(); else refrescarVistaActual(); return; }
+  const pedido = LIBRO.pedido = {}, mes = LIBRO.mes;
+  document.getElementById('libro-mes').textContent = LIBRO.todos ? 'Todos los meses' : nombreMes(mes);
+  const fin = new Date(Number(mes.slice(0, 4)), Number(mes.slice(5)), 0);
+  let movs;
+  try{ movs = LIBRO.todos ? await movimientosDe('2000-01-01', hoyLocal()) : await movimientosDe(mes + '-01', fechaLocal(fin)); }
+  catch(e){ console.error(e); const c = document.getElementById('tabla-recibos'); if(c && LIBRO.pedido === pedido) c.innerHTML = '<div class="vacio">No se pudo cargar. Revisa el internet y vuelve a entrar.</div>'; return; }
+  if(LIBRO.pedido !== pedido || !document.getElementById('tabla-recibos')) return;
+  LIBRO.movs = movs;
+  pintarLibro();
+}
 
-  const puedeEditar = tienePermiso('recibos', 'puede_editar');
-  const puedeEliminar = tienePermiso('recibos', 'puede_eliminar');
-
-  cont.innerHTML = data.length ? `
-    <table class="tabla">
-      <thead><tr>
-        <th>Fecha</th><th>Tipo</th><th>Categoría</th><th>Cuenta</th>
-        <th class="num">Monto</th><th>Descripción</th><th></th>
-      </tr></thead>
-      <tbody>
-        ${data.map(r => `<tr>
-          <td>${fmtFecha(r.fecha)}</td>
-          <td>${stampEstatus(r.tipo)}</td>
-          <td>${r.categorias_gasto ? r.categorias_gasto.nombre : '—'}</td>
-          <td>${r.cuentas ? r.cuentas.nombre : 'Sin cuenta'}</td>
-          <td class="num">${fmtMoney(r.monto)}</td>
-          <td>${r.descripcion ? (r.descripcion.length > 40 ? r.descripcion.slice(0,40) + '…' : r.descripcion) : '—'}</td>
-          <td style="white-space:nowrap;">
-            ${puedeEditar ? `<button class="btn btn-ghost btn-sm" data-editar="${r.id}">Editar</button>` : ''}
-            <button class="btn btn-ghost btn-sm" data-ver="${r.id}">Ver</button>
-            ${puedeEliminar ? `<button class="btn btn-ghost btn-sm" data-eliminar="${r.id}">Eliminar</button>` : ''}
-          </td>
-        </tr>`).join('')}
-      </tbody>
-    </table>
-  ` : `<div class="vacio">No hay recibos registrados en este filtro.</div>`;
-
-  if(data.length === limiteRecibos){
-    cont.innerHTML += `<div style="text-align:center; margin-top:14px;"><button class="btn btn-ghost btn-sm" id="btn-cargar-mas-recibos">Cargar más</button></div>`;
-    document.getElementById('btn-cargar-mas-recibos').addEventListener('click', ()=>{
-      limiteRecibos += 100; cargarTablaRecibos();
-    });
+function pintarLibro(){
+  const cont = document.getElementById('tabla-recibos'); if(!cont) return;
+  const palabras = sinTildes(LIBRO.busca).replace(/,/g, '').split(' ').filter(Boolean);
+  const lista = LIBRO.movs.filter(m => (filtroRecibosTipo === 'todos' || m.tipo === filtroRecibosTipo)
+    && palabras.every(p => sinTildes(`${m.detalle} ${m.categoria} ${m.caja || ''} ${m.monto.toFixed(2)}`).includes(p)));
+  document.getElementById('libro-mes').textContent = LIBRO.todos ? 'Todos los meses' : nombreMes(LIBRO.mes);
+  document.getElementById('libro-despues').disabled = LIBRO.mes >= hoyLocal().slice(0, 7);
+  document.querySelectorAll('[data-libro-tipo]').forEach(b => { const si = b.dataset.libroTipo === filtroRecibosTipo; b.classList.toggle('activo', si); b.setAttribute('aria-pressed', String(si)); });
+  const entro = sumaDe(lista, 'ingreso'), salio = sumaDe(lista, 'egreso');
+  document.getElementById('libro-sumas').innerHTML = lista.length ? `<div class="tres"><div><span>Entró</span><b class="mono bien">${fmtMoney(entro)}</b></div><div><span>Salió</span><b class="mono">${fmtMoney(salio)}</b></div><div><span>Quedó</span><b class="mono ${entro < salio ? 'mal' : ''}">${fmtMoney(entro - salio)}</b></div></div>` : '';
+  if(lista.length) pintarDias(cont, lista, { abiertos: LIBRO.abiertos, editar: tienePermiso('recibos', 'puede_editar'), todos: !!palabras.length });
+  else if(palabras.length) cont.innerHTML = `<div class="sin-datos">No se encontró «${escHtml(LIBRO.busca.trim())}»${LIBRO.todos ? '.' : ` en ${nombreMes(LIBRO.mes).toLowerCase()}.`}</div>`;
+  else avisoSinDatos(cont, LIBRO.mes, m => { LIBRO.mes = m; LIBRO.abiertos.clear(); cargarTablaRecibos(); });
+  if(palabras.length && !LIBRO.todos){
+    cont.insertAdjacentHTML('beforeend', '<button type="button" class="btn btn-ghost btn-block" id="libro-todos" style="margin-top:12px;">Buscar en todos los meses</button>');
+    document.getElementById('libro-todos').addEventListener('click', ()=>{ LIBRO.todos = true; cargarTablaRecibos(); });
   }
+}
 
-  cont.querySelectorAll('[data-editar]').forEach(b=>{
-    b.addEventListener('click', ()=> abrirFormEditarRecibo(data.find(x => x.id === b.dataset.editar)));
-  });
-  cont.querySelectorAll('[data-ver]').forEach(b=>{
-    b.addEventListener('click', ()=> abrirDetalleRecibo(data.find(x => x.id === b.dataset.ver)));
-  });
-  cont.querySelectorAll('[data-eliminar]').forEach(b=>{
-    b.addEventListener('click', ()=> confirmarEliminarRecibo(data.find(x => x.id === b.dataset.eliminar)));
-  });
+async function avisoSinDatos(cont, mes, alIr){
+  cont.innerHTML = `<div class="sin-datos"><span>No hay nada anotado${mes ? ' en ' + nombreMes(mes).toLowerCase() : ' en estas fechas'}.</span></div>`;
+  const caja = cont.firstElementChild, ultimo = await ultimoDiaAnotado();
+  if(!ultimo || !caja.isConnected || ultimo.slice(0, 7) === mes) return;
+  caja.insertAdjacentHTML('beforeend', `<span class="ayuda-corta">Lo último es del ${nombreDia(ultimo, { day:'numeric', month:'long', year:'numeric' })}.</span><button type="button" class="btn btn-primary">Ver ${nombreMes(ultimo.slice(0, 7)).toLowerCase()}</button>`);
+  caja.querySelector('button').addEventListener('click', ()=> alIr(ultimo.slice(0, 7)));
 }
 
 async function abrirFormRecibo(){
@@ -5932,16 +6078,19 @@ async function abrirDetalleRecibo(r){
       <div><span class="etiqueta">Cuenta</span><br>${r.cuentas ? r.cuentas.nombre : 'Sin cuenta'}</div>
       <div><span class="etiqueta">Método</span><br>${r.metodos_pago ? r.metodos_pago.nombre : '—'}</div>
     </div>
-    <div style="margin:10px 0;"><span class="etiqueta">Descripción</span><br>${r.descripcion || '—'}</div>
+    <div style="margin:10px 0;"><span class="etiqueta">Descripción</span><br>${escHtml(r.descripcion || '—')}</div>
     ${r.adjunto_path ? `<div style="margin-bottom:10px;"><button type="button" class="btn btn-ghost btn-sm" id="btn-ver-comprobante">Ver comprobante subido</button></div>` : ''}
-    ${r.adjunto_url ? `<div style="margin-bottom:10px;"><a href="${r.adjunto_url}" target="_blank" rel="noopener">Ver enlace externo ↗</a></div>` : ''}
+    ${/^https?:\/\//i.test(r.adjunto_url || '') ? `<div style="margin-bottom:10px;"><a href="${escHtml(r.adjunto_url)}" target="_blank" rel="noopener">Ver enlace externo ↗</a></div>` : ''}
     ${nombreCreador ? `<div style="font-size:12px; color:var(--ink-faint); margin-top:6px;">Creado por ${nombreCreador}</div>` : ''}
     <div class="modal-acciones">
+      ${tienePermiso('recibos', 'puede_eliminar') ? '<button type="button" class="btn btn-ghost" id="btn-borrar-detalle-recibo">Eliminar</button>' : ''}
       <button type="button" class="btn btn-ghost" id="btn-imprimir-recibo">Imprimir</button>
-      <button type="button" class="btn btn-ghost" id="btn-cerrar-detalle-recibo">Cerrar</button>
+      ${tienePermiso('recibos', 'puede_editar') ? '<button type="button" class="btn btn-primary" id="btn-editar-detalle-recibo">Editar</button>' : '<button type="button" class="btn btn-ghost" id="btn-cerrar-detalle-recibo">Cerrar</button>'}
     </div>
   `);
-  document.getElementById('btn-cerrar-detalle-recibo').addEventListener('click', cerrarModal);
+  document.getElementById('btn-cerrar-detalle-recibo')?.addEventListener('click', cerrarModal);
+  document.getElementById('btn-borrar-detalle-recibo')?.addEventListener('click', ()=>{ cerrarModal(); confirmarEliminarRecibo(r); });
+  document.getElementById('btn-editar-detalle-recibo')?.addEventListener('click', ()=>{ cerrarModal(); abrirFormEditarRecibo(r); });
   document.getElementById('btn-imprimir-recibo').addEventListener('click', ()=>{
     imprimirComprobante(`Recibo de ${r.tipo}`, [
       ['Tipo', r.tipo],
@@ -6031,7 +6180,7 @@ async function vistaGastosRecurrentes(){
   const main = document.getElementById('main');
   const puedeCrear = tienePermiso('gastos_recurrentes', 'puede_crear');
   main.innerHTML = encabezado('Gastos Recurrentes', 'Luz, agua, gas, alquiler y otros pagos que se repiten') + `
-    ${puedeCrear ? '<div class="barra-gastos-rec"><button class="btn btn-primary" id="btn-nuevo-gasto-rec">＋ Nuevo gasto recurrente</button></div>' : ''}
+    ${puedeCrear ? '<div class="barra-gastos-rec"><button class="btn btn-primary" id="btn-nuevo-gasto-rec">Nuevo gasto recurrente</button></div>' : ''}
     <div id="tabla-gastos-rec-full"><div class="panel"><div class="vacio">Cargando…</div></div></div>
   `;
   if(puedeCrear) document.getElementById('btn-nuevo-gasto-rec').addEventListener('click', ()=> abrirFormGastoRec());
@@ -6319,6 +6468,30 @@ async function abrirFormGastoRec(g){
   });
 }
 
+function abrirPonerAlDia(gastos){
+  const proxima = g => { let f = g.proximo_vencimiento; while(f < hoyLocal()) f = siguienteFecha(f, g.frecuencia); return f; };
+  abrirModal(`<h3>¿Cuáles ya pagaste?</h3><div class="ayuda-corta" style="margin-bottom:8px;">Solo cambia la fecha del próximo pago. No se anota ningún gasto.</div>
+    ${gastos.map(g => `<label class="al-dia"><input type="checkbox" value="${g.id}" checked><span>${escHtml(g.nombre)}<small>Tocaba el ${fmtFecha(g.proximo_vencimiento)} · sigue el ${fmtFecha(proxima(g))}</small></span><b class="mono">${fmtMoney(g.monto_estimado)}</b></label>`).join('')}
+    <div class="modal-acciones"><button type="button" class="btn btn-ghost" id="al-dia-no">Cancelar</button><button type="button" class="btn btn-primary" id="al-dia-si">Ya están pagados</button></div>`);
+  document.getElementById('al-dia-no').addEventListener('click', cerrarModal);
+  document.getElementById('al-dia-si').addEventListener('click', async e => {
+    const elegidos = gastos.filter(g => document.querySelector(`.al-dia input[value="${g.id}"]`).checked);
+    if(!elegidos.length){ mostrarToast('Marca por lo menos uno.'); return; }
+    e.target.disabled = true;
+    const hechos = [];
+    for(const g of elegidos){
+      const { error } = await sb.from('gastos_recurrentes').update({ proximo_vencimiento: proxima(g) }).eq('id', g.id);
+      if(error) console.error(error); else { hechos.push(g); registrarAuditoria('gastos_recurrentes', g.id, 'editar', `${g.nombre} — fecha puesta al día`); }
+    }
+    cerrarModal();
+    if(hechos.length < elegidos.length) mostrarToast(`No se pudo con ${elegidos.length - hechos.length}. Intenta otra vez.`);
+    else mostrarToastDeshacer(hechos.length === 1 ? '1 pago al día.' : `${hechos.length} pagos al día.`, async ()=>{
+      for(const g of hechos) await sb.from('gastos_recurrentes').update({ proximo_vencimiento: g.proximo_vencimiento }).eq('id', g.id);
+      mostrarToast('Deshecho. Quedó como estaba.'); cargarTablaGastosRecFull();
+    });
+    cargarTablaGastosRecFull(); cargarNotificaciones();
+  });
+}
 async function abrirConfirmarGenerar(g){
   const siguiente = siguienteFecha(g.proximo_vencimiento, g.frecuencia, hoyLocal());
   const [{ data: cuentas }, { data: metodos }] = await Promise.all([
@@ -6437,103 +6610,45 @@ function calcularRangoReporte(preset){
   } else {
     return null;
   }
-  return { desde: desde.toISOString().slice(0,10), hasta: hasta.toISOString().slice(0,10) };
+  return { desde: fechaLocal(desde), hasta: fechaLocal(hasta) };
 }
 
 async function vistaReportes(){
   const main = document.getElementById('main');
-  if(filtroReportes !== 'personalizado' && filtroReportes !== 'dia'){
-    const r = calcularRangoReporte(filtroReportes);
-    reportesDesde = r.desde; reportesHasta = r.hasta;
-  } else if(filtroReportes === 'dia' && !reportesDesde){
-    reportesDesde = hoyLocal(); reportesHasta = hoyLocal();
-  } else if(filtroReportes === 'personalizado' && (!reportesDesde || !reportesHasta)){
-    const r = calcularRangoReporte('mes');
+  if(filtroReportes === 'dia'){ reportesDesde = hoyLocal(); reportesHasta = hoyLocal(); }
+  else if(filtroReportes !== 'personalizado' || !reportesDesde || !reportesHasta){
+    const r = calcularRangoReporte(filtroReportes === 'personalizado' ? 'mes' : filtroReportes);
     reportesDesde = r.desde; reportesHasta = r.hasta;
   }
-
+  const comparar = ESTADO.usuario.rol === 'administrador' && ESTADO.empresasDisponibles.length > 1;
   main.innerHTML = encabezado('Reportes', 'Resumen financiero por periodo') + `
-    <div class="panel">
-      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:end;">
-        <div class="campo-inline" style="min-width:170px;">
-          <label>Periodo</label>
-          <select id="reportes-preset">
-            <option value="dia" ${filtroReportes==='dia'?'selected':''}>Día específico</option>
-            <option value="mes" ${filtroReportes==='mes'?'selected':''}>Este mes</option>
-            <option value="mes_pasado" ${filtroReportes==='mes_pasado'?'selected':''}>Mes pasado</option>
-            <option value="anio" ${filtroReportes==='anio'?'selected':''}>Este año</option>
-            <option value="personalizado" ${filtroReportes==='personalizado'?'selected':''}>Personalizado</option>
-          </select>
-        </div>
-        ${filtroReportes==='dia' ? `
-          <div class="campo-inline"><label>Fecha</label><input type="date" id="reportes-dia" value="${reportesDesde}"></div>
-          <button class="btn btn-primary btn-sm" id="btn-aplicar-reporte-dia">Aplicar</button>
-        ` : ''}
-        ${filtroReportes==='personalizado' ? `
-          <div class="campo-inline"><label>Desde</label><input type="date" id="reportes-desde" value="${reportesDesde}"></div>
-          <div class="campo-inline"><label>Hasta</label><input type="date" id="reportes-hasta" value="${reportesHasta}"></div>
-          <button class="btn btn-primary btn-sm" id="btn-aplicar-reporte">Aplicar</button>
-        ` : ''}
-        <button class="btn btn-ghost btn-sm" id="btn-exportar-reporte" style="margin-left:auto;">Exportar CSV</button>
-        <button class="btn btn-ghost btn-sm" id="btn-exportar-pdf">Exportar PDF</button>
-      </div>
-      ${filtroReportes==='dia' ? `<div style="font-size:12px; color:var(--ink-faint); margin-top:10px;">Útil para cuadrar el día contra Caja Chica: mismos movimientos, misma fecha.</div>` : ''}
-    </div>
+    <div class="pagos-dia" role="group" aria-label="De cuándo">${[['dia', 'Hoy'], ['mes', 'Este mes'], ['mes_pasado', 'Mes pasado'], ['anio', 'Este año'], ['personalizado', 'Otras fechas']].map(([v, n]) => `<button type="button" data-periodo="${v}" aria-pressed="${filtroReportes === v}" class="${filtroReportes === v ? 'activo' : ''}">${n}</button>`).join('')}</div>
+    ${filtroReportes === 'personalizado' ? `<div class="reporte-fechas"><div class="campo-inline"><label for="reportes-desde">Desde</label><input type="date" id="reportes-desde" max="${hoyLocal()}" value="${reportesDesde}"></div>
+      <div class="campo-inline"><label for="reportes-hasta">Hasta</label><input type="date" id="reportes-hasta" max="${hoyLocal()}" value="${reportesHasta}"></div></div>` : ''}
     <div class="fila-kpis" id="reportes-kpis"><div class="vacio">Cargando…</div></div>
-    ${ESTADO.usuario.rol === 'administrador' ? `
-      <div class="panel">
-        <h3>Entre empresas</h3>
-        <div class="desc" style="margin:-8px 0 14px; font-size:12.5px;">Mismo periodo elegido arriba, una columna por empresa — para comparar a simple vista, sin que el sistema decida cuál va "mejor".</div>
-        <div id="reportes-entre-empresas"><div class="vacio">Cargando…</div></div>
+    <div id="reportes-cuerpo">
+      <div class="inicio-cols">
+        <div class="panel"><h3>A quién le pagaste</h3><div id="reportes-personas"><div class="vacio">Cargando…</div></div></div>
+        <div class="panel"><h3>En qué se fue</h3><div id="reportes-categorias"><div class="vacio">Cargando…</div></div></div>
       </div>
-    ` : ''}
-    <div class="panel">
-      <h3>Gastos diarios recurrentes</h3>
-      <div class="desc" style="margin:-8px 0 14px; font-size:12.5px;">Gastos que se repiten todos los días (ej. hielo, pan, insumos frescos) — su costo diario estimado, sin importar el periodo elegido arriba.</div>
-      <div id="reportes-gastos-diarios"><div class="vacio">Cargando…</div></div>
+      <div class="panel"><h3>Día por día</h3><div id="reportes-tabla"><div class="vacio">Cargando…</div></div></div>
     </div>
-    <div class="panel">
-      <h3>Gasto por categoría</h3>
-      <div id="reportes-categorias"><div class="vacio">Cargando…</div></div>
-    </div>
-    <div class="panel">
-      <h3>Movimientos del periodo</h3>
-      <div id="reportes-tabla"><div class="vacio">Cargando…</div></div>
-    </div>
-  `;
-  cargarGastosDiariosReporte();
-  if(ESTADO.usuario.rol === 'administrador') cargarComparativoEntreEmpresas();
-
-  document.getElementById('reportes-preset').addEventListener('change', (e)=>{
-    filtroReportes = e.target.value;
-    if(filtroReportes !== 'personalizado' && filtroReportes !== 'dia'){
-      const r = calcularRangoReporte(filtroReportes);
-      reportesDesde = r.desde; reportesHasta = r.hasta;
-    } else if(filtroReportes === 'dia'){
-      const hoy = new Date().toISOString().slice(0, 10);
-      reportesDesde = hoy; reportesHasta = hoy;
-    }
-    vistaReportes();
-  });
-  const btnAplicar = document.getElementById('btn-aplicar-reporte');
-  if(btnAplicar){
-    btnAplicar.addEventListener('click', ()=>{
-      reportesDesde = document.getElementById('reportes-desde').value;
-      reportesHasta = document.getElementById('reportes-hasta').value;
-      cargarDatosReporte();
-    });
-  }
-  const btnAplicarDia = document.getElementById('btn-aplicar-reporte-dia');
-  if(btnAplicarDia){
-    btnAplicarDia.addEventListener('click', ()=>{
-      const fecha = document.getElementById('reportes-dia').value;
-      reportesDesde = fecha; reportesHasta = fecha;
-      cargarDatosReporte();
-    });
-  }
+    ${comparar ? '<details class="panel inicio-cal" id="comparar-empresas"><summary>Comparar las empresas</summary><div id="reportes-entre-empresas"><div class="vacio">Cargando…</div></div></details>' : ''}
+    ${esSencillo() ? '' : '<div class="panel"><h3>Gastos diarios recurrentes</h3><div id="reportes-gastos-diarios"><div class="vacio">Cargando…</div></div></div>'}
+    <div class="pie-botones"><button class="btn btn-ghost" id="btn-exportar-pdf">Guardar en PDF</button><button class="btn btn-ghost" id="btn-exportar-reporte">Exportar CSV</button></div>`;
+  if(!esSencillo()) cargarGastosDiariosReporte();
+  const caja = document.getElementById('comparar-empresas');
+  if(caja) caja.addEventListener('toggle', ()=>{ if(caja.open) cargarComparativoEntreEmpresas(); });
+  main.querySelectorAll('[data-periodo]').forEach(b => b.addEventListener('click', ()=>{ filtroReportes = b.dataset.periodo; vistaReportes(); }));
+  main.querySelectorAll('.reporte-fechas input').forEach(i => i.addEventListener('change', ()=>{
+    const d = document.getElementById('reportes-desde').value, h = document.getElementById('reportes-hasta').value;
+    if(!d || !h) return;
+    [reportesDesde, reportesHasta] = d <= h ? [d, h] : [h, d];
+    cargarDatosReporte();
+    if(caja && caja.open) cargarComparativoEntreEmpresas();
+  }));
   document.getElementById('btn-exportar-reporte').addEventListener('click', exportarReporteCSV);
   document.getElementById('btn-exportar-pdf').addEventListener('click', exportarReportePDF);
-
   await cargarDatosReporte();
 }
 
@@ -6552,33 +6667,24 @@ async function cargarComparativoEntreEmpresas(){
   }
 
   const porEmpresa = await Promise.all(empresasList.map(async emp => {
-    const [cobros, pagos, recibos] = await Promise.all([
-      sb.from('cobros_recibidos').select('monto').eq('empresa_id', emp.id).gte('fecha_cobro', reportesDesde).lte('fecha_cobro', reportesHasta),
-      sb.from('pagos_realizados').select('monto').eq('empresa_id', emp.id).gte('fecha_pago', reportesDesde).lte('fecha_pago', reportesHasta),
-      sb.from('recibos').select('monto, tipo, categorias_gasto(nombre)').eq('empresa_id', emp.id).gte('fecha', reportesDesde).lte('fecha', reportesHasta),
-    ]);
-    const ingresos = (cobros.data||[]).reduce((a,r)=>a+Number(r.monto),0) + (recibos.data||[]).filter(r=>r.tipo==='ingreso').reduce((a,r)=>a+Number(r.monto),0);
-    const egresos = (pagos.data||[]).reduce((a,r)=>a+Number(r.monto),0) + (recibos.data||[]).filter(r=>r.tipo==='egreso').reduce((a,r)=>a+Number(r.monto),0);
+    const movs = await movimientosDe(reportesDesde, reportesHasta, emp.id).catch(e => { console.error(e); return []; });
     const porCategoria = {};
-    (recibos.data||[]).filter(r=>r.tipo==='egreso').forEach(r=>{
-      const nombreCat = r.categorias_gasto ? r.categorias_gasto.nombre : 'Sin categoría';
-      porCategoria[nombreCat] = (porCategoria[nombreCat]||0) + Number(r.monto);
-    });
-    const topCategorias = Object.entries(porCategoria).sort((a,b)=>b[1]-a[1]).slice(0,5);
-    return { empresa: emp, ingresos, egresos, topCategorias };
+    movs.filter(m => m.tipo === 'egreso').forEach(m => { porCategoria[m.categoria] = (porCategoria[m.categoria] || 0) + m.monto; });
+    return { empresa: emp, ingresos: sumaDe(movs, 'ingreso'), egresos: sumaDe(movs, 'egreso'), topCategorias: Object.entries(porCategoria).sort((a, b) => b[1] - a[1]).slice(0, 5) };
   }));
+  if(!cont.isConnected) return;
 
   const todasLasCategorias = [...new Set(porEmpresa.flatMap(e => e.topCategorias.map(([nombre]) => nombre)))];
 
   cont.innerHTML = `
     <table class="tabla">
-      <thead><tr><th>Concepto</th>${porEmpresa.map(e => `<th class="num">${e.empresa.nombre}</th>`).join('')}</tr></thead>
+      <thead><tr><th>Concepto</th>${porEmpresa.map(e => `<th class="num">${escHtml(e.empresa.nombre)}</th>`).join('')}</tr></thead>
       <tbody>
         <tr><td>Ingresos</td>${porEmpresa.map(e => `<td class="num">${fmtMoney(e.ingresos)}</td>`).join('')}</tr>
         <tr><td>Egresos</td>${porEmpresa.map(e => `<td class="num">${fmtMoney(e.egresos)}</td>`).join('')}</tr>
         <tr><td>Resultado neto</td>${porEmpresa.map(e => `<td class="num">${fmtMoney(e.ingresos - e.egresos)}</td>`).join('')}</tr>
         ${todasLasCategorias.map(cat => `<tr>
-          <td>${cat}</td>
+          <td>${escHtml(cat)}</td>
           ${porEmpresa.map(e => {
             const encontrada = e.topCategorias.find(([nombre]) => nombre === cat);
             return `<td class="num">${encontrada ? fmtMoney(encontrada[1]) : '—'}</td>`;
@@ -6620,83 +6726,42 @@ async function cargarGastosDiariosReporte(){
 }
 
 async function cargarDatosReporte(){
-  const [cobros, pagos, recibos] = await Promise.all([
-    sb.from('cobros_recibidos').select('monto, fecha_cobro, cuentas_por_cobrar(clientes_credito(nombre))').eq('empresa_id', ESTADO.empresaActual).gte('fecha_cobro', reportesDesde).lte('fecha_cobro', reportesHasta),
-    sb.from('pagos_realizados').select('monto, fecha_pago, cuentas_por_pagar(proveedores(nombre), categorias_gasto(nombre))').eq('empresa_id', ESTADO.empresaActual).gte('fecha_pago', reportesDesde).lte('fecha_pago', reportesHasta),
-    sb.from('recibos').select('monto, fecha, tipo, categorias_gasto(nombre), descripcion').eq('empresa_id', ESTADO.empresaActual).gte('fecha', reportesDesde).lte('fecha', reportesHasta),
+  const desde = reportesDesde, hasta = reportesHasta, emp = ESTADO.empresaActual;
+  const [todo, prov] = await Promise.all([
+    movimientosDe(desde, hasta).then(movs => ({ movs }), error => ({ error })),
+    sb.from('proveedores').select('id, nombre').eq('empresa_id', emp),
   ]);
+  const kpis = document.getElementById('reportes-kpis');
+  if(!kpis || desde !== reportesDesde || hasta !== reportesHasta || emp !== ESTADO.empresaActual) return;
+  if(todo.error){ console.error(todo.error); kpis.innerHTML = '<div class="vacio">No se pudo cargar. Revisa el internet y vuelve a entrar.</div>'; return; }
+  const movimientos = movimientosReporteActual = todo.movs;
+  const entro = sumaDe(movimientos, 'ingreso'), salio = sumaDe(movimientos, 'egreso'), neto = entro - salio;
+  const sueldos = movimientos.filter(m => m.origen === 'sueldo').reduce((a, m) => a + m.monto, 0);
+  const cuantos = tipo => { const n = movimientos.filter(m => m.tipo === tipo).length; return n === 1 ? '1 movimiento' : `${n} movimientos`; };
+  const tarjeta = (clase, icono, titulo, valor, nota, color = '') => `<div class="ticket"><div class="cabecera"><div class="insignia insignia-${clase}">${icono}</div><div class="etiqueta">${titulo}</div></div><div class="valor ${color}">${fmtMoney(valor)}</div><div class="nota">${nota}</div></div>`;
+  kpis.innerHTML = tarjeta(3, ico('entra'), 'Entró', entro, cuantos('ingreso'))
+    + tarjeta(1, ico('sale'), 'Salió', salio, sueldos ? `Con ${fmtMoney(sueldos)} de sueldos` : tienePermiso('nomina', 'puede_ver') ? cuantos('egreso') : 'Sin contar sueldos')
+    + tarjeta(4, icoBilletera(), 'Quedó', neto, desde === hasta ? fmtFecha(desde) : `${fmtFecha(desde)} — ${fmtFecha(hasta)}`, neto >= 0 ? 'bien' : 'mal');
 
-  const movimientos = [];
-  (cobros.data || []).forEach(c => movimientos.push({
-    fecha: c.fecha_cobro, tipo:'ingreso', monto:Number(c.monto),
-    categoria:'Cobro a clientes', detalle: c.cuentas_por_cobrar?.clientes_credito?.nombre || 'Cliente',
-  }));
-  (pagos.data || []).forEach(p => movimientos.push({
-    fecha: p.fecha_pago, tipo:'egreso', monto:Number(p.monto),
-    categoria: p.cuentas_por_pagar?.categorias_gasto?.nombre || 'Sin categoría',
-    detalle: p.cuentas_por_pagar?.proveedores?.nombre || 'Proveedor',
-  }));
-  (recibos.data || []).forEach(r => movimientos.push({
-    fecha: r.fecha, tipo: r.tipo, monto:Number(r.monto),
-    categoria: r.categorias_gasto?.nombre || 'Sin categoría', detalle: r.descripcion || 'Recibo',
-  }));
-  movimientos.sort((a, b) => a.fecha < b.fecha ? 1 : -1);
-  movimientosReporteActual = movimientos;
-
-  const totalIngresos = movimientos.filter(m => m.tipo === 'ingreso').reduce((a, m) => a + m.monto, 0);
-  const totalEgresos = movimientos.filter(m => m.tipo === 'egreso').reduce((a, m) => a + m.monto, 0);
-  const neto = totalIngresos - totalEgresos;
-
-  document.getElementById('reportes-kpis').innerHTML = `
-    <div class="ticket">
-      <div class="cabecera"><div class="insignia insignia-3">${icoEntrada()}</div><div class="etiqueta">Ingresos</div></div>
-      <div class="valor">${fmtMoney(totalIngresos)}</div>
-      <div class="nota">${movimientos.filter(m => m.tipo === 'ingreso').length} movimiento(s)</div>
-    </div>
-    <div class="ticket">
-      <div class="cabecera"><div class="insignia insignia-1">${icoSalida()}</div><div class="etiqueta">Egresos</div></div>
-      <div class="valor">${fmtMoney(totalEgresos)}</div>
-      <div class="nota">${movimientos.filter(m => m.tipo === 'egreso').length} movimiento(s)</div>
-    </div>
-    <div class="ticket">
-      <div class="cabecera"><div class="insignia insignia-4">${icoBilletera()}</div><div class="etiqueta">Resultado neto</div></div>
-      <div class="valor" style="color:${neto >= 0 ? '#1B7A48' : '#B23B3B'};">${fmtMoney(neto)}</div>
-      <div class="nota">${fmtFecha(reportesDesde)} — ${fmtFecha(reportesHasta)}</div>
-    </div>
-  `;
-
-  const porCategoria = {};
-  movimientos.filter(m => m.tipo === 'egreso').forEach(m => {
-    porCategoria[m.categoria] = (porCategoria[m.categoria] || 0) + m.monto;
-  });
-  const filasCategoria = Object.entries(porCategoria).sort((a, b) => b[1] - a[1]);
-  const maxCat = filasCategoria.length ? filasCategoria[0][1] : 0;
-  const coloresBarra = ['var(--paleta-1)', 'var(--paleta-2)', 'var(--paleta-3)', 'var(--paleta-4)', 'var(--paleta-5)'];
-
-  document.getElementById('reportes-categorias').innerHTML = filasCategoria.length ? filasCategoria.map(([nombre, monto], i) => `
-    <div class="barra-fila">
-      <div class="nombre-cat" title="${nombre}">${nombre}</div>
-      <div class="pista"><div class="relleno" style="width:${maxCat ? (monto / maxCat * 100) : 0}%; background:${coloresBarra[i % coloresBarra.length]};"></div></div>
-      <div class="monto-cat mono">${fmtMoney(monto)}</div>
-    </div>
-  `).join('') : `<div class="vacio">No hay egresos en este periodo.</div>`;
-
-  document.getElementById('reportes-tabla').innerHTML = movimientos.length ? `
-    <table class="tabla">
-      <thead><tr><th>Fecha</th><th>Tipo</th><th>Categoría</th><th>Detalle</th><th class="num">Monto</th></tr></thead>
-      <tbody>
-        ${movimientos.slice(0, 150).map(m => `<tr>
-          <td>${fmtFecha(m.fecha)}</td>
-          <td>${stampEstatus(m.tipo)}</td>
-          <td>${m.categoria}</td>
-          <td>${m.detalle}</td>
-          <td class="num">${fmtMoney(m.monto)}</td>
-        </tr>`).join('')}
-      </tbody>
-    </table>
-    ${movimientos.length > 150 ? `<div class="nota" style="margin-top:10px;">Mostrando los primeros 150 de ${movimientos.length} — exporta a CSV para verlos todos.</div>` : ''}
-  ` : `<div class="vacio">No hay movimientos en este periodo.</div>`;
+  const cuerpo = document.getElementById('reportes-cuerpo');
+  cuerpo.querySelectorAll('.sin-datos').forEach(x => x.remove());
+  cuerpo.querySelectorAll('.panel').forEach(p => p.classList.toggle('oculto', !movimientos.length));
+  if(!movimientos.length){
+    cuerpo.insertAdjacentHTML('beforeend', '<div class="sin-datos"></div>');
+    avisoSinDatos(cuerpo.lastElementChild, null, m => { filtroReportes = 'personalizado'; reportesDesde = m + '-01'; reportesHasta = fechaLocal(new Date(Number(m.slice(0, 4)), Number(m.slice(5)), 0)); if(reportesHasta > hoyLocal()) reportesHasta = hoyLocal(); vistaReportes(); });
+    return;
+  }
+  const nombres = (prov.data || []).map(p => ({ id: p.id, nombre: p.nombre.trim() })).filter(p => p.nombre).sort((a, b) => b.nombre.length - a.nombre.length);
+  const quien = m => m.origen === 'sueldo' ? 'Empleados' : m.persona || (nombres.find(p => p.id === m.proveedorId) || nombres.find(p => contienePalabra(m.detalle, p.nombre)) || {}).nombre || 'Otros gastos';
+  const juntar = llave => { const g = {}; movimientos.filter(m => m.tipo === 'egreso').forEach(m => { const k = llave(m); (g[k] ||= { total: 0, veces: 0 }).total += m.monto; g[k].veces++; }); return Object.entries(g).sort((a, b) => b[1].total - a[1].total); };
+  const barras = filas => filas.length ? filas.slice(0, 10).map(([nombre, x], i) => `<div class="barra-fila"><div class="nombre-cat" title="${escHtml(nombre)}">${escHtml(nombre)}<small>${x.veces === 1 ? '1 pago' : x.veces + ' pagos'}</small></div>
+      <div class="pista"><div class="relleno" style="width:${x.total / filas[0][1].total * 100}%; background:var(--paleta-${i % 5 + 1});"></div></div><div class="monto-cat mono">${fmtMoney(x.total)}</div></div>`).join('')
+    + (filas.length > 10 ? `<div class="ayuda-corta">Y ${filas.length - 10} más por ${fmtMoney(filas.slice(10).reduce((a, f) => a + f[1].total, 0))}</div>` : '') : '<div class="vacio">No salió dinero en estas fechas.</div>';
+  document.getElementById('reportes-personas').innerHTML = barras(juntar(quien));
+  document.getElementById('reportes-categorias').innerHTML = barras(juntar(m => m.categoria));
+  pintarDias(document.getElementById('reportes-tabla'), movimientos, { abiertos: REPORTE_ABIERTOS });
 }
+const REPORTE_ABIERTOS = new Set();
 
 function exportarReporteCSV(){
   if(!movimientosReporteActual.length){ mostrarToast('No hay datos para exportar.'); return; }
@@ -6747,12 +6812,12 @@ function exportarReportePDF(){
     </table>
     <h3 style="margin-top:22px; font-size:14px;">Gasto por categoría</h3>
     <table>
-      ${filasCategoria.length ? filasCategoria.map(([nombre, monto]) => `<tr><td>${nombre}</td><td>${fmtMoney(monto)}</td></tr>`).join('') : '<tr><td colspan="2">Sin egresos en este periodo.</td></tr>'}
+      ${filasCategoria.length ? filasCategoria.map(([nombre, monto]) => `<tr><td>${escHtml(nombre)}</td><td>${fmtMoney(monto)}</td></tr>`).join('') : '<tr><td colspan="2">Sin egresos en este periodo.</td></tr>'}
     </table>
     <h3 style="margin-top:22px; font-size:14px;">Movimientos (${movimientosReporteActual.length})</h3>
     <table>
       <tr><td><strong>Fecha</strong></td><td><strong>Tipo</strong></td><td><strong>Categoría</strong></td><td><strong>Detalle</strong></td><td><strong>Monto</strong></td></tr>
-      ${movimientosReporteActual.map(m => `<tr><td>${fmtFecha(m.fecha)}</td><td>${m.tipo}</td><td>${m.categoria}</td><td>${m.detalle}</td><td>${fmtMoney(m.monto)}</td></tr>`).join('')}
+      ${movimientosReporteActual.map(m => `<tr><td>${fmtFecha(m.fecha)}</td><td>${m.tipo === 'ingreso' ? 'Entró' : 'Salió'}</td><td>${escHtml(m.categoria)}</td><td>${escHtml(m.detalle)}</td><td>${fmtMoney(m.monto)}</td></tr>`).join('')}
     </table>
     <table class="plana" style="width:100%; border-collapse:collapse; margin-top:36px;">
       <tr><td style="width:50%; height:46px;"></td><td style="width:50%; height:46px;"></td></tr>
@@ -6803,7 +6868,7 @@ async function pintarConfigSat(){
         Guarda el NIT y la contraseña de la Agencia Virtual de <strong>${(ESTADO.empresa && ESTADO.empresa.nombre) || 'esta empresa'}</strong>, y de cualquier persona adicional (ej. tu contadora) que también tenga acceso. Por seguridad, la contraseña nunca se muestra por accidente: usa "Copiar" para pegarla donde la necesites, o el ícono de ojo si de verdad necesitas verla en pantalla.
       </div>
       <div id="lista-credenciales-sat"><div class="vacio">Cargando…</div></div>
-      <button class="btn btn-primary" id="btn-nueva-credencial-sat" style="margin-top:12px;">+ Agregar credencial</button>
+      <button class="btn btn-primary" id="btn-nueva-credencial-sat" style="margin-top:12px;">Agregar credencial</button>
     </div>
   `;
   document.getElementById('btn-nueva-credencial-sat').addEventListener('click', ()=> abrirFormCredencialSat());
@@ -6927,6 +6992,7 @@ async function pintarBitacora(){
   `;
   const { data, error } = await sb.from('auditoria').select('*').eq('empresa_id', ESTADO.empresaActual).order('creado_en', { ascending: false }).limit(150);
   const contTabla = document.getElementById('tabla-bitacora');
+  if(!contTabla) return;
   if(error){ contTabla.innerHTML = '<div class="vacio">No se pudo cargar.</div>'; console.error(error); return; }
   if(!data.length){ contTabla.innerHTML = '<div class="vacio">Todavía no hay actividad registrada.</div>'; return; }
 
@@ -7165,7 +7231,7 @@ async function pintarEmpleados(){
   cont.innerHTML = `
     <div class="panel barra-nomina">
       ${puedeCrear ? '<button class="btn btn-primary" id="btn-pagar-a-todos">Pagar a todos</button>' : ''}
-      ${puedeCrear ? '<button class="btn btn-ghost" id="btn-nuevo-empleado">＋ Nuevo empleado</button>' : ''}
+      ${puedeCrear ? '<button class="btn btn-ghost" id="btn-nuevo-empleado">Nuevo empleado</button>' : ''}
     </div>
     <div id="tabla-empleados"><div class="panel"><div class="vacio">Cargando…</div></div></div>
   `;
@@ -7400,7 +7466,7 @@ async function pintarPagosPlanilla(){
         <div class="campo-inline"><label>Mes</label><input type="month" id="pp-mes" value="${hoyLocal().slice(0,7)}"></div>
         <label style="display:flex; align-items:center; gap:6px; font-size:13px; padding-bottom:10px;"><input type="checkbox" id="pp-todos"> Ver todos los meses</label>
         <div class="campo-inline" style="min-width:170px;"><label>Empleado</label><select id="pp-emp"><option value="">Todos</option></select></div>
-        <div style="margin-left:auto;">${puedeCrear ? '<button class="btn btn-primary" id="btn-nuevo-pago-planilla">＋ Registrar un pago</button>' : ''}</div>
+        <div style="margin-left:auto;">${puedeCrear ? '<button class="btn btn-primary" id="btn-nuevo-pago-planilla">Registrar un pago</button>' : ''}</div>
       </div>
       <div id="pp-total" class="ayuda-corta" style="margin-bottom:8px;"></div>
       <div id="tabla-pagos-planilla"><div class="vacio">Cargando…</div></div>
@@ -7602,6 +7668,7 @@ async function pintarPlanillaParaFirmar(){
   if(PLANILLA.empresa !== emp){
     const n = t => (previos || []).filter(p => p.tipo === t).length;
     Object.assign(PLANILLA, { empresa: emp, frecuencia: n('quincenal') > n('mensual') ? 'quincenal' : 'mensual', mes: hoyLocal().slice(0, 7), quincena: Number(hoyLocal().slice(8)) <= 20 ? 'Q1' : 'Q2', concepto: '', cuenta: '', metodo: '', montos: {} });
+    try{ const g = JSON.parse(localStorage.getItem('planilla_pago_' + emp) || '{}'); if((cuentas || []).some(c => c.id === g.cuenta)) PLANILLA.cuenta = g.cuenta; if((metodos || []).some(m => m.id === g.metodo)) PLANILLA.metodo = g.metodo; }catch(e){}
   }
   const P = PLANILLA;
   PLANILLA_GEN = { metodos: metodos || [], cuentas: cuentas || [], mp: null };
@@ -7718,6 +7785,7 @@ async function imprimirPlanillaGeneral(periodo, frecuencia, registrar){
   if(registrar){
     btn.disabled = true; btn.textContent = 'Registrando…';
     const cuentaId = document.getElementById('planillagen-cuenta').value || null;
+    try{ localStorage.setItem('planilla_pago_' + ESTADO.empresaActual, JSON.stringify({ cuenta: cuentaId, metodo: PLANILLA.metodo })); }catch(e){}
     let creados = 0, omitidos = 0;
     for(const f of filas){
       if(f.pagado){ omitidos++; continue; }
@@ -7988,8 +8056,8 @@ async function vistaCalendario(){
           <span><span class="calendario-punto" style="background:#14B8A6;"></span>Feriado</span>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-ghost btn-sm" id="btn-agregar-feriados">+ Feriados de Guatemala</button>
-          <button class="btn btn-primary btn-sm" id="btn-nueva-sugerencia">+ Sugerir algo</button>
+          <button class="btn btn-ghost btn-sm" id="btn-agregar-feriados">Feriados de Guatemala</button>
+          <button class="btn btn-primary btn-sm" id="btn-nueva-sugerencia">Sugerir algo</button>
         </div>
       </div>
       <div class="calendario-grid">
@@ -8024,6 +8092,7 @@ async function cargarCalendario(){
     sb.from('gastos_recurrentes').select('nombre, monto_estimado, proximo_vencimiento').eq('empresa_id', ESTADO.empresaActual).eq('activo', true).gte('proximo_vencimiento', desde).lte('proximo_vencimiento', hasta),
     sb.from('sugerencias').select('id, titulo, descripcion, fecha, hecho').eq('empresa_id', ESTADO.empresaActual).gte('fecha', desde).lte('fecha', hasta),
   ]);
+  if(!document.getElementById('cal-titulo-mes')) return;
 
   const eventosPorDia = {};
   function agregarEvento(fecha, titulo, color, extra){
@@ -8160,7 +8229,7 @@ function calcularDomingoPascua(anio){
 function obtenerFeriadosGuatemala(anio){
   const pascua = calcularDomingoPascua(anio);
   const restarDias = (fecha, dias) => { const d = new Date(fecha); d.setDate(d.getDate() - dias); return d; };
-  const fmt = d => d.toISOString().slice(0, 10);
+  const fmt = d => fechaLocal(d);
   return [
     { fecha: fmt(new Date(anio, 0, 1)), titulo: 'Año Nuevo' },
     { fecha: fmt(restarDias(pascua, 3)), titulo: 'Jueves Santo' },
@@ -8224,6 +8293,7 @@ async function vistaCajaChica(){
     const { data } = await sb.from('v_usuarios').select('*').eq('caja_chica_supervisor_id', ESTADO.usuario.id).eq('activo', true).order('nombre');
     usuariosVer = data || [];
   }
+  if(!document.getElementById('caja-chica-contenido')) return;
   if(tieneCajaPropia && !usuariosVer.some(u => u.id === ESTADO.usuario.id)){
     usuariosVer.unshift({ id: ESTADO.usuario.id, nombre: `${ESTADO.usuario.nombre} (yo)`, caja_chica_monto_diario: ESTADO.usuario.caja_chica_monto_diario });
   }
@@ -8249,19 +8319,20 @@ async function vistaCajaChica(){
 
 async function cargarCajaChica(usuarioId, usuarioObj){
   const cont = document.getElementById('caja-chica-contenido');
+  if(!cont) return;
   cont.innerHTML = '<div class="vacio">Cargando…</div>';
 
   const hoy = new Date();
-  const hoyStr = hoy.toISOString().slice(0, 10);
-  const inicioMesReal = new Date(hoy.getFullYear(), hoy.getMonth(), 1).toISOString().slice(0, 10);
+  const hoyStr = fechaLocal(hoy);
+  const inicioMesReal = fechaLocal(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
   const inicioAnioReal = `${hoy.getFullYear()}-01-01`;
 
   const esMesActual = cajaChicaAnioHist === hoy.getFullYear() && cajaChicaMesHist === hoy.getMonth();
   const inicioMesHistDate = new Date(cajaChicaAnioHist, cajaChicaMesHist, 1);
   const finMesHistCandidato = new Date(cajaChicaAnioHist, cajaChicaMesHist + 1, 0);
   const finMesHistDate = esMesActual ? hoy : finMesHistCandidato;
-  const desdeHist = inicioMesHistDate.toISOString().slice(0, 10);
-  const hastaHist = finMesHistDate.toISOString().slice(0, 10);
+  const desdeHist = fechaLocal(inicioMesHistDate);
+  const hastaHist = fechaLocal(finMesHistDate);
   const diasAMostrar = esMesActual ? hoy.getDate() : finMesHistCandidato.getDate();
 
   const [asignHoy, gastosHoy, gastosMes, gastosAnio, cuadresHist, asignacionesHist, gastosHist, notasHist] = await Promise.all([
@@ -8274,6 +8345,7 @@ async function cargarCajaChica(usuarioId, usuarioObj){
     sb.from('caja_chica_gastos').select('*, proveedores(nombre)').eq('empresa_id', ESTADO.empresaActual).eq('usuario_id', usuarioId).gte('fecha', desdeHist).lte('fecha', hastaHist).order('fecha', { ascending:false }).order('creado_en', { ascending:false }),
     sb.from('caja_chica_notas').select('fecha').eq('usuario_id', usuarioId).gte('fecha', desdeHist).lte('fecha', hastaHist),
   ]);
+  if(!cont.isConnected) return;
 
   const porDia = {};
   (gastosHist.data || []).forEach(g => { porDia[g.fecha] = (porDia[g.fecha] || 0) + Number(g.monto); });
@@ -8296,7 +8368,7 @@ async function cargarCajaChica(usuarioId, usuarioObj){
   let filasDias = '';
   for(let dia = diasAMostrar; dia >= 1; dia--){
     const d = new Date(cajaChicaAnioHist, cajaChicaMesHist, dia);
-    const fechaStr = d.toISOString().slice(0, 10);
+    const fechaStr = fechaLocal(d);
     const gastado = porDia[fechaStr] || 0;
     const asign = asignacionesPorFecha[fechaStr];
     const montoAsign = asign ? Number(asign.monto_asignado) : null;
@@ -8331,7 +8403,7 @@ async function cargarCajaChica(usuarioId, usuarioObj){
       <div class="ticket">
         <div class="cabecera"><div class="insignia insignia-2">${icoSalida()}</div><div class="etiqueta">Gastado hoy</div></div>
         <div class="valor">${fmtMoney(gastadoHoy)}</div>
-        ${esPropiaOGestion ? `<div class="nota"><button class="btn btn-primary btn-sm" id="btn-registrar-gasto" style="margin-top:6px;">+ Registrar gasto</button></div>` : ''}
+        ${esPropiaOGestion ? `<div class="nota"><button class="btn btn-primary btn-sm" id="btn-registrar-gasto" style="margin-top:6px;">Registrar gasto</button></div>` : ''}
       </div>
       <div class="ticket">
         <div class="cabecera"><div class="insignia insignia-3">${icoBilletera()}</div><div class="etiqueta">Restante hoy</div></div>
@@ -8634,7 +8706,7 @@ function exportarCajaChicaPDF(nombreUsuario, nombreMes, diasAMostrar, anio, mes,
   let totalAsignado = 0, totalGastado = 0;
   for(let dia = 1; dia <= diasAMostrar; dia++){
     const d = new Date(anio, mes, dia);
-    const fechaStr = d.toISOString().slice(0, 10);
+    const fechaStr = fechaLocal(d);
     const gastado = porDia[fechaStr] || 0;
     const asign = asignacionesPorFecha[fechaStr];
     const montoAsign = asign ? Number(asign.monto_asignado) : null;
